@@ -4,7 +4,9 @@
 {% from "pulse_gestor/templates/print/comissoes_macros.html" import registro_assinaturas with context %}
 {#- Term signed by the custodian in the assinatura_eletronica engine (profile pulse_gestor.signature_profiles.AssetTermProfile). -#}
 {% set emp = frappe.get_doc("Employee", doc.custodian) if doc.custodian and frappe.db.exists("Employee", doc.custodian) else None %}
-{% set texto_declaracao = frappe.db.get_value("Modelo de Assinatura", "Asset", "texto_declaracao") %}
+{#- Signature Template DocType: "Sign Template" or, before the assinatura_eletronica Phase 2 rename, "Modelo de Assinatura". -#}
+{% set sign_template = sign_template_doctype() %}
+{% set texto_declaracao = frappe.db.get_value(sign_template, "Asset", "texto_declaracao") if sign_template else None %}
 
 {% block title %}Termo de Responsabilidade{% endblock %}
 {% block subtitle %}{{ doc.company or "" }}{% endblock %}

@@ -4,7 +4,9 @@
 {% from "pulse_gestor/templates/print/comissoes_macros.html" import registro_assinaturas with context %}
 {#- Term signed by whoever receives the assets (to_employee) in the assinatura_eletronica engine
     (perfil pulse_gestor.signature_profiles.AssetMovementTermProfile): one box and one signature per custodian. -#}
-{% set texto_declaracao = frappe.db.get_value("Modelo de Assinatura", "Asset Movement", "texto_declaracao") %}
+{#- Signature Template DocType: "Sign Template" or, before the assinatura_eletronica Phase 2 rename, "Modelo de Assinatura". -#}
+{% set sign_template = sign_template_doctype() %}
+{% set texto_declaracao = frappe.db.get_value(sign_template, "Asset Movement", "texto_declaracao") if sign_template else None %}
 {%- set ns = namespace(custodiantes=[]) %}
 {%- for d in (doc.assets or []) if d.to_employee and d.to_employee not in ns.custodiantes %}{% set ns.custodiantes = ns.custodiantes + [d.to_employee] %}{% endfor %}
 

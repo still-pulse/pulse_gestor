@@ -12,7 +12,12 @@ after_install = "pulse_gestor.setup.install.after_install"
 after_migrate = "pulse_gestor.setup.install.after_migrate"
 before_migrate = "pulse_gestor.print_formats.preserve_accented_legacy_print_formats"
 
-jinja = {"methods": ["pulse_gestor.print_formats.qr_data_uri"]}
+jinja = {
+	"methods": [
+		"pulse_gestor.print_formats.qr_data_uri",
+		"pulse_gestor.signature_names.sign_template_doctype",
+	]
+}
 
 doctype_js = {"Asset": "public/js/asset.js"}
 
