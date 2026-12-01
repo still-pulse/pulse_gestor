@@ -67,8 +67,8 @@ The **Patrimonio** module creates no DocTypes: it extends ERPNext's `Asset` and 
   locally (Jinja method `qr_data_uri`).
 - **Reports** (Script Reports on `Asset`): *Gestor Asset List* and *Gestor Assets by Location* (assets grouped in a tree,
   with count, amounts and chart). They filter by company, location (including sublocations), category, status, usage
-  and condition. The location's company comes from the `custom_empresa` field of `Location`, a Custom Field created on
-  the site, which is **not** in the app's fixtures.
+  and condition. The location's company comes from the `custom_empresa` field of `Location`, a Custom Field versioned in
+  `fixtures/custom_field.json` (together with the four `Asset` fields).
 - **Custodian**: on the `Asset`, only active employees of the asset's company (filter in `public/js/asset.js`), with
   server-side validation (`validate_custodian`, `validate` event).
 - **Electronically signed terms**: with the `assinatura_eletronica` app, the custodian signs the Term at initial

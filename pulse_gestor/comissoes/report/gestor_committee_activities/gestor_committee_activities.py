@@ -16,6 +16,34 @@ MEETING_FIELDS = (
 )
 
 
+# Static query, no SQL built from text: the filters are parameters and the agenda join only matches when
+# `incluir_pauta` = 1. With the agenda, the report has one row per item; meetings without an agenda appear once,
+# with an empty subject. Without the agenda, it is one row per meeting (the `assunto` column is dropped in Python).
+MEETINGS_SQL = """
+	SELECT reuniao.name AS reuniao, reuniao.data_reuniao, reuniao.local_reuniao, reuniao.data_convocacao,
+		reuniao.empresa, categoria.nome_categoria AS categoria,
+		tipo.nome_tipo AS comissao, mandato.data_inicio_mandato,
+		mandato.status_mandato,
+		pauta.assunto AS assunto,
+		(SELECT COUNT(*) FROM `tabComissao Reuniao Participante` p
+			WHERE p.parent = reuniao.name AND p.parenttype = 'Reuniao de Comissao'
+			AND p.status_presenca = 'Presente') AS presentes,
+		(SELECT COUNT(*) FROM `tabComissao Reuniao Participante` p
+			WHERE p.parent = reuniao.name AND p.parenttype = 'Reuniao de Comissao') AS convocados
+	FROM `tabReuniao de Comissao` reuniao
+	LEFT JOIN `tabTipo de Comissao` tipo ON tipo.name = reuniao.tipo_comissao
+	LEFT JOIN `tabCategoria de Comissao` categoria ON categoria.name = tipo.categoria_comissao
+	LEFT JOIN `tabMandato de Comissao` mandato ON mandato.name = reuniao.mandato_comissao
+	LEFT JOIN `tabComissao Pauta Item` pauta
+		ON pauta.parent = reuniao.name AND pauta.parenttype = 'Reuniao de Comissao'
+		AND %(incluir_pauta)s = 1
+	WHERE DATE(reuniao.data_reuniao) BETWEEN %(data_inicio)s AND %(data_fim)s
+		AND (%(empresa)s IS NULL OR reuniao.empresa = %(empresa)s)
+		AND (%(tipo_comissao)s IS NULL OR reuniao.tipo_comissao = %(tipo_comissao)s)
+	ORDER BY reuniao.data_reuniao, reuniao.empresa, reuniao.tipo_comissao, reuniao.name, pauta.idx
+"""
+
+
 def execute(filters=None):
 	filters = frappe._dict(filters or {})
 	if not filters.data_inicio or not filters.data_fim:
@@ -24,47 +52,17 @@ def execute(filters=None):
 		frappe.throw(_("A data início não pode ser posterior à data fim."))
 
 	include_agenda = cint(filters.incluir_pauta)
-	params = {"data_inicio": filters.data_inicio, "data_fim": filters.data_fim}
-	conditions = ["DATE(reuniao.data_reuniao) BETWEEN %(data_inicio)s AND %(data_fim)s"]
-	for field in ("empresa", "tipo_comissao"):
-		if filters.get(field):
-			conditions.append(f"reuniao.{field} = %({field})s")
-			params[field] = filters[field]
-
-	# With the agenda, the report has one row per item; meetings without an agenda appear
-	# once, with an empty subject. Without the agenda, it is one row per meeting.
-	agenda_select = "pauta.assunto AS assunto," if include_agenda else ""
-	agenda_join = (
-		"""LEFT JOIN `tabComissao Pauta Item` pauta
-			ON pauta.parent = reuniao.name AND pauta.parenttype = 'Reuniao de Comissao'"""
-		if include_agenda
-		else ""
-	)
-	agenda_order = ", pauta.idx" if include_agenda else ""
-
-	data = frappe.db.sql(
-		f"""
-		SELECT reuniao.name AS reuniao, reuniao.data_reuniao, reuniao.local_reuniao, reuniao.data_convocacao,
-			reuniao.empresa, categoria.nome_categoria AS categoria,
-			tipo.nome_tipo AS comissao, mandato.data_inicio_mandato,
-			mandato.status_mandato,
-			{agenda_select}
-			(SELECT COUNT(*) FROM `tabComissao Reuniao Participante` p
-				WHERE p.parent = reuniao.name AND p.parenttype = 'Reuniao de Comissao'
-				AND p.status_presenca = 'Presente') AS presentes,
-			(SELECT COUNT(*) FROM `tabComissao Reuniao Participante` p
-				WHERE p.parent = reuniao.name AND p.parenttype = 'Reuniao de Comissao') AS convocados
-		FROM `tabReuniao de Comissao` reuniao
-		LEFT JOIN `tabTipo de Comissao` tipo ON tipo.name = reuniao.tipo_comissao
-		LEFT JOIN `tabCategoria de Comissao` categoria ON categoria.name = tipo.categoria_comissao
-		LEFT JOIN `tabMandato de Comissao` mandato ON mandato.name = reuniao.mandato_comissao
-		{agenda_join}
-		WHERE {" AND ".join(conditions)}
-		ORDER BY reuniao.data_reuniao, reuniao.empresa, reuniao.tipo_comissao, reuniao.name{agenda_order}
-		""",
-		params,
-		as_dict=True,
-	)
+	params = {
+		"data_inicio": filters.data_inicio,
+		"data_fim": filters.data_fim,
+		"empresa": filters.get("empresa") or None,
+		"tipo_comissao": filters.get("tipo_comissao") or None,
+		"incluir_pauta": 1 if include_agenda else 0,
+	}
+	data = frappe.db.sql(MEETINGS_SQL, params, as_dict=True)
+	if not include_agenda:
+		for row in data:
+			row.pop("assunto", None)
 
 	meetings = {row.reuniao for row in data}
 	seen = set()

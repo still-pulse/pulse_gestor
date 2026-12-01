@@ -40,7 +40,6 @@ def update_document_statuses():
 		updated_count += 1
 
 	if updated_count:
-		frappe.db.commit()
 		frappe.logger("pulse_gestor").info("Status updated on %s document(s).", updated_count)
 
 

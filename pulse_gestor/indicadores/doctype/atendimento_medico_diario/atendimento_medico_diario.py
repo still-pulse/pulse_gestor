@@ -35,7 +35,7 @@ def resolve_validity_and_specialties(unit, date):
 
 
 @frappe.whitelist()
-def fetch_validity_and_specialties(unit, date):
+def fetch_validity_and_specialties(unit: str, date: str):
 	if not frappe.has_permission("Atendimento Medico Diario", "create"):
 		frappe.throw(_("Sem permissão para criar atendimentos médicos diários."), frappe.PermissionError)
 	return resolve_validity_and_specialties(unit, date)

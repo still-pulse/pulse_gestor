@@ -19,7 +19,8 @@ the app metadata:
 The app's two own roles (`pulse_gestor/fixtures/role.json`) are `Pulse Gestor Manager` — the day-to-day operation
 role, with `create`/`write`/`submit` on the app's DocTypes — and `Pulse Gestor Viewer`, read-only. Neither has its own
 permission registered in a fixture on `Company`, `User` or `Email Template`: the app declares no `Custom DocPerm` at
-all (`pulse_gestor/fixtures/` only has `role.json`, `notification.json` and `number_card.json`; `hooks.py` does not
+all (`pulse_gestor/fixtures/` only has `role.json`, `notification.json`, `number_card.json` and `custom_field.json` (the
+five Asset Custom Fields, with no permissions); `hooks.py` does not
 list `Custom DocPerm` in `fixtures`). Today's access depends entirely on permission granted by another module
 (Accounting/HR for `Company`, the default Frappe role for `User`) — exactly the pattern CLM identified and fixed in
 [ADR-006 of `clm`](../../clm/docs/adr-006-minimum-read-access-on-linked-doctypes.md): if that other module does not
@@ -48,9 +49,9 @@ metadata (without access to the site/bench to query the default Frappe/ERPNext r
   of `Pulse Gestor Manager`/`Pulse Gestor Viewer`. It remains to be confirmed, on a running site, whether these two
   roles can already open/select `Company`, `User` and `Email Template` by inheritance from another role (e.g. `User`
   usually has broad read by Frappe default; `Company` and `Email Template` do not necessarily).
-- The Patrimonio module depends on `custom_empresa` on `Location`, a Custom Field created directly on the site and
-  outside the app's fixtures (see `README.md`); any minimum-read decision about `Location` also goes through that
-  peculiarity and was not evaluated here.
+- The Patrimonio module depends on `custom_empresa` on `Location`, a Custom Field now versioned in
+  `fixtures/custom_field.json` (see `README.md`); any minimum-read decision about `Location` was still not evaluated
+  here.
 - Recommendation: before or together with the next change that touches one of these flows, validate on the `dev` site
   (`bench --site dev console` or the UI, logged in as a user with only `Pulse Gestor Manager`/`Pulse Gestor Viewer`)
   whether the Links above open normally; if they do not, create the corresponding `Custom DocPerm` fixtures in a

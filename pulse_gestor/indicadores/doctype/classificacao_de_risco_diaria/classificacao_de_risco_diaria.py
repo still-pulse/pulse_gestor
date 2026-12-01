@@ -49,7 +49,7 @@ def resolve_protocol_and_levels(unit, date):
 
 
 @frappe.whitelist()
-def fetch_protocol_and_levels(unit, date):
+def fetch_protocol_and_levels(unit: str, date: str):
 	if not frappe.has_permission("Classificacao de Risco Diaria", "create"):
 		frappe.throw(_("Sem permissão para criar classificações diárias."), frappe.PermissionError)
 	return resolve_protocol_and_levels(unit, date)

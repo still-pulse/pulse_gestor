@@ -10,7 +10,7 @@ CONVOCATION_TEMPLATE = "Convocação de Reunião de Comissão"
 
 
 @frappe.whitelist()
-def fetch_members(members_doc):
+def fetch_members(members_doc: str):
 	if not frappe.has_permission("Reuniao de Comissao", "create"):
 		frappe.throw(_("Sem permissão para criar reuniões de comissão."), frappe.PermissionError)
 	return frappe.get_all(
@@ -22,7 +22,7 @@ def fetch_members(members_doc):
 
 
 @frappe.whitelist()
-def send_convocation(name, channel=None):
+def send_convocation(name: str, channel: str | None = None):
 	"""Summon the participants through the WhatsApp Template; `channel` forces WhatsApp/E-mail/Ambos for everyone."""
 	doc = frappe.get_doc("Reuniao de Comissao", name)
 	doc.check_permission("write")

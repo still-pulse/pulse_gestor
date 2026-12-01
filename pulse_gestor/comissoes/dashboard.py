@@ -75,7 +75,7 @@ def _meetings_route(route_filters: dict | None = None) -> dict:
 
 
 @frappe.whitelist()
-def card_upcoming_meetings(filters=None):
+def card_upcoming_meetings(filters: str | dict | None = None):
 	_require_read()
 	now = now_datetime()
 	end = get_datetime(add_days(nowdate(), 8))  # 00:00 of day 8 = end of day 7
@@ -88,7 +88,7 @@ def card_upcoming_meetings(filters=None):
 
 
 @frappe.whitelist()
-def card_expiring_terms(filters=None):
+def card_expiring_terms(filters: str | dict | None = None):
 	_require_read(COMMITTEE_TERM)
 	return {
 		"value": len(_terms_expiring()),
@@ -102,7 +102,7 @@ def card_expiring_terms(filters=None):
 
 
 @frappe.whitelist()
-def card_committees_without_meeting(filters=None):
+def card_committees_without_meeting(filters: str | dict | None = None):
 	_require_read()
 	return {
 		"value": len(_committees_without_meeting()),
@@ -112,7 +112,7 @@ def card_committees_without_meeting(filters=None):
 
 
 @frappe.whitelist()
-def card_average_attendance(filters=None):
+def card_average_attendance(filters: str | dict | None = None):
 	"""Percentage of attendees in meetings of the last 90 days."""
 	_require_read()
 	start = add_days(nowdate(), -ATTENDANCE_WINDOW_DAYS)
@@ -140,7 +140,7 @@ def card_average_attendance(filters=None):
 
 
 @frappe.whitelist()
-def upcoming_meetings(limit=8):
+def upcoming_meetings(limit: int | str = 8):
 	"""Upcoming meetings (from now on), nearest first."""
 	_require_read()
 	meetings = frappe.get_list(

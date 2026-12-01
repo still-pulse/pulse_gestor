@@ -59,6 +59,24 @@ fixtures = [
 			]
 		],
 	},
+	# Asset Custom Fields created by hand in production, now versioned in fixtures/custom_field.json (definitions
+	# copied from the production site, without owner/creation/modified/idx). See tests/test_asset_custom_field_fixtures.py.
+	{
+		"dt": "Custom Field",
+		"filters": [
+			[
+				"name",
+				"in",
+				[
+					"Location-custom_empresa",
+					"Asset-custom_número_de_controle_bhcl",
+					"Asset-custom_número_patrimônio_prefeitura",
+					"Asset-custom_utilização",
+					"Asset-custom_estado_de_conservação",
+				],
+			]
+		],
+	},
 	{
 		"dt": "Number Card",
 		"filters": [["module", "=", "Documentacao da Unidade"]],

@@ -32,6 +32,17 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
 
 - Reports, Print Formats and Number Cards renamed to English with the `Gestor` prefix (patch `s01_rename_reports_print_formats_and_cards`;
   see `docs/adr-005-persisted-names-phase-2-wave-2.md`). Labels in pt-BR stay in `translations/`.
+- Patrimonio: the five Custom Fields created by hand in production (`custom_empresa` on `Location` and four fields on
+  `Asset`) are now versioned in `fixtures/custom_field.json`, copied from the production definitions. `migrate`
+  overwrites these fields with the versioned definition.
+- Tests: removed `pulse_gestor/tests/site_setup.py`, which created these fields as `Data` in CI; CI uses the real
+  fixtures. The print format test creates its own Employees instead of skipping.
+- CI: Python 3.12 and aligned actions, `workflow_dispatch`, blocking pip-audit of the `pyproject` and informational
+  pip-audit of the Frappe environment (see ADR-003).
+- Semgrep in full scan (`semgrep scan --error`), as in `pulse_finance`; the 18 legacy findings were fixed without a
+  new `nosemgrep`: type hints on the 9 whitelisted methods, static parameterized SQL in the Patrimonio and committee
+  activities reports (same result) and removal of the 4 manual `frappe.db.commit()` calls (`before_migrate`,
+  `after_install`, `after_migrate` and the status job), already covered by Frappe.
 
 ### Changed
 - Naming and language standardization (Phase 1): identifiers, comments, docstrings and documentation in English. Python

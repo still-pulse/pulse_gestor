@@ -45,7 +45,8 @@ and [`clm/docs/fixtures-and-migrations.md`](https://github.com/still-pulse/clm/b
   the expand action, keep that cell empty; removing it misaligns the columns. For the colored strip, use an inner
   shadow instead of a border so the row width does not change.
 - The Patrimonio reports (`Gestor Asset List`, `Gestor Assets by Location`) use the `custom_empresa` field of `Location`, a
-  Custom Field created on the site (not in the app's fixtures). The common query lives in `patrimonio/report/utils.py`;
+  Custom Field versioned in `fixtures/custom_field.json` (together with the four `Asset` fields; CI depends on these
+  fixtures). The common query lives in `patrimonio/report/utils.py`;
   the location filter includes sublocations (lft/rgt).
 - Custodian Responsibility Term: profiles `AssetTermProfile` (Asset, signed by the `custodian`) and
   `AssetMovementTermProfile` (Asset Movement, signed by each `to_employee`) in `signature_profiles.py`, with Templates
@@ -72,5 +73,6 @@ and [`clm/docs/fixtures-and-migrations.md`](https://github.com/still-pulse/clm/b
 ## Lint and pre-commit
 
 - Run `pre-commit install` once after cloning the repository.
-- CI (`.github/workflows/linter.yml`) runs pre-commit, semgrep and pip-audit on pull requests.
+- CI (`.github/workflows/linter.yml`) runs pre-commit and semgrep (gate) and a separate, informational pip-audit; it
+  also runs on `workflow_dispatch`.
 - Lint and CI decisions: [docs/adr-003-lint-and-ci-standardization.md](docs/adr-003-lint-and-ci-standardization.md).
