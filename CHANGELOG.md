@@ -30,6 +30,11 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
 
 ## Unreleased
 
+- Compatibility with the `assinatura_eletronica` Phase 2 DocType names: new `pulse_gestor/signature_names.py`
+  (`signature_doctype(new, old)`, `sign_template_doctype()`, cached per request) resolves `Sign Template` or
+  `Modelo de Assinatura`, whichever exists. `ensure_signature_templates` and the custody term print formats
+  (`Gestor Asset Responsibility Form`, `Gestor Movement Responsibility Form`, through the new Jinja method
+  `sign_template_doctype`) use it, so they work before and after that app's rename. No migration.
 - Reports, Print Formats and Number Cards renamed to English with the `Gestor` prefix (patch `s01_rename_reports_print_formats_and_cards`;
   see `docs/adr-005-persisted-names-phase-2-wave-2.md`). Labels in pt-BR stay in `translations/`.
 - Patrimonio: the five Custom Fields created by hand in production (`custom_empresa` on `Location` and four fields on

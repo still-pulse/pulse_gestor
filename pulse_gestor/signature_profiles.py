@@ -14,6 +14,9 @@ import frappe
 from frappe import _
 from frappe.utils import cstr, format_datetime, strip_html
 
+from pulse_gestor.signature_names import clear_cache as clear_signature_names_cache
+from pulse_gestor.signature_names import sign_template_doctype
+
 MEETING = "Reuniao de Comissao"
 ASSET = "Asset"
 ASSET_MOVEMENT = "Asset Movement"
@@ -302,17 +305,21 @@ TEMPLATES = {
 
 
 def ensure_signature_templates():
-	"""Create the missing Signature Templates (only for DocTypes present on the site); never overwrites."""
-	if not frappe.db.exists("DocType", "Modelo de Assinatura"):
+	"""Create the missing Signature Templates (only for DocTypes present on the site); never overwrites.
+
+	The template DocType is ``Sign Template`` or, before the assinatura_eletronica Phase 2 rename,
+	``Modelo de Assinatura``: whichever exists (resolved again here, since migrate may have just renamed it).
+	"""
+	clear_signature_names_cache()
+	template_doctype = sign_template_doctype()
+	if not template_doctype:
 		return
 	for doctype, values in TEMPLATES.items():
-		if not frappe.db.exists("DocType", doctype) or frappe.db.exists("Modelo de Assinatura", doctype):
+		if not frappe.db.exists("DocType", doctype) or frappe.db.exists(template_doctype, doctype):
 			continue
 		if not frappe.db.exists("Print Format", values["print_format"]):
 			values = {k: v for k, v in values.items() if k != "print_format"}
-		template = frappe.get_doc(
-			{"doctype": "Modelo de Assinatura", "documento": doctype, **COMMON, **values}
-		)
+		template = frappe.get_doc({"doctype": template_doctype, "documento": doctype, **COMMON, **values})
 		template.flags.ignore_permissions = True
 		template.insert()
 
