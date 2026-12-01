@@ -1,16 +1,16 @@
 import frappe
 from frappe import _
 
-# Campos customizados do Asset (criados no site, com acento no nome).
-CONTROLE_BHCL = "custom_número_de_controle_bhcl"
-PATRIMONIO_PREFEITURA = "custom_número_patrimônio_prefeitura"
-UTILIZACAO = "custom_utilização"
-CONSERVACAO = "custom_estado_de_conservação"
+# Custom Fields on Asset (created on the site, with accents in their names).
+CONTROL_NUMBER_FIELD = "custom_número_de_controle_bhcl"
+MUNICIPAL_ASSET_NUMBER_FIELD = "custom_número_patrimônio_prefeitura"
+USAGE_FIELD = "custom_utilização"
+CONDITION_FIELD = "custom_estado_de_conservação"
 
 
-# Consulta estática: todos os filtros são parâmetros (`%(x)s IS NULL OR ...`), sem montar SQL por texto. Os
-# nomes com acento são os das constantes acima (o teste confere que continuam iguais).
-SQL_ATIVOS = """
+# Static query: every filter is a parameter (`%(x)s IS NULL OR ...`), no SQL built from text. The accented
+# names are the ones of the constants above (the test checks that they stay the same).
+ASSETS_SQL = """
 	SELECT ativo.name AS ativo, ativo.asset_name AS nome_do_bem,
 		ativo.`custom_número_de_controle_bhcl` AS controle_bhcl,
 		ativo.`custom_número_patrimônio_prefeitura` AS patrimonio_prefeitura,
@@ -37,8 +37,8 @@ SQL_ATIVOS = """
 """
 
 
-def buscar_ativos(filters):
-	"""Ativos não cancelados filtrados por empresa, localização (com sublocais) e situação."""
+def fetch_assets(filters):
+	"""Non-cancelled assets filtered by company, location (including sublocations) and status."""
 	filters = frappe._dict(filters or {})
 	params = {
 		"empresa": filters.empresa or None,
@@ -51,26 +51,26 @@ def buscar_ativos(filters):
 	}
 
 	if filters.localizacao:
-		local = frappe.db.get_value(
+		location = frappe.db.get_value(
 			"Location", filters.localizacao, ["lft", "rgt", "custom_empresa"], as_dict=True
 		)
-		if not local:
+		if not location:
 			frappe.throw(_("Localização {0} não encontrada.").format(filters.localizacao))
-		if filters.empresa and local.custom_empresa != filters.empresa:
+		if filters.empresa and location.custom_empresa != filters.empresa:
 			frappe.throw(
 				_("A localização {0} não está vinculada à empresa {1}.").format(
 					filters.localizacao, filters.empresa
 				)
 			)
-		params.update(lft=local.lft, rgt=local.rgt)
+		params.update(lft=location.lft, rgt=location.rgt)
 
-	ativos = frappe.db.sql(SQL_ATIVOS, params, as_dict=True)
-	for row in ativos:
+	assets = frappe.db.sql(ASSETS_SQL, params, as_dict=True)
+	for row in assets:
 		row.custodiante = row.nome_custodiante or row.custodiante
-	return ativos
+	return assets
 
 
-def colunas_do_ativo():
+def asset_columns():
 	return [
 		{"label": _("Controle BHCL"), "fieldname": "controle_bhcl", "fieldtype": "Data", "width": 110},
 		{
@@ -101,19 +101,19 @@ def colunas_do_ativo():
 	]
 
 
-def resumo(ativos, extra=None):
+def build_summary(assets, extra=None):
 	return [
-		{"label": _("Ativos"), "value": len(ativos), "datatype": "Int", "indicator": "Blue"},
+		{"label": _("Ativos"), "value": len(assets), "datatype": "Int", "indicator": "Blue"},
 		*(extra or []),
 		{
 			"label": _("Valor de aquisição"),
-			"value": sum(r.valor_aquisicao or 0 for r in ativos),
+			"value": sum(r.valor_aquisicao or 0 for r in assets),
 			"datatype": "Currency",
 			"indicator": "Green",
 		},
 		{
 			"label": _("Valor contábil"),
-			"value": sum(r.valor_contabil or 0 for r in ativos),
+			"value": sum(r.valor_contabil or 0 for r in assets),
 			"datatype": "Currency",
 			"indicator": "Green",
 		},
