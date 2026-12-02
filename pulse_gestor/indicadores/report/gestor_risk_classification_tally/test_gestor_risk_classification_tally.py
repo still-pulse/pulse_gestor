@@ -48,7 +48,7 @@ class TestApuracaoDeClassificacaoDeRisco(FrappeTestCase):
 		):
 			protocolo = frappe.get_doc(
 				{
-					"doctype": "Protocolo de Triagem",
+					"doctype": "Gestor Triage Protocol",
 					"nome_protocolo": f"Teste apuração {uuid4().hex[:10]}",
 					"niveis": [
 						{
@@ -68,7 +68,7 @@ class TestApuracaoDeClassificacaoDeRisco(FrappeTestCase):
 			).insert()
 			frappe.get_doc(
 				{
-					"doctype": "Unidade Protocolo Vigencia",
+					"doctype": "Gestor Unit Triage Protocol Period",
 					"unidade": unidade,
 					"protocolo": protocolo.name,
 					"data_inicio_vigencia": inicio,
@@ -80,7 +80,7 @@ class TestApuracaoDeClassificacaoDeRisco(FrappeTestCase):
 		def lancar(data, vermelho, amarelo, enviar=True):
 			doc = frappe.get_doc(
 				{
-					"doctype": "Classificacao de Risco Diaria",
+					"doctype": "Gestor Daily Risk Classification",
 					"unidade": unidade,
 					"data": data,
 				}

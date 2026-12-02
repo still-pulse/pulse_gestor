@@ -24,9 +24,9 @@ def execute(filters=None):
 				THEN linha.tempo_maximo_espera_min END AS tempo_maximo_espera_min,
 			SUM(linha.qtd_pacientes_classificados) AS qtd_pacientes_classificados,
 			SUM(diario.total_classificados) AS total_classificados
-		FROM `tabClassificacao de Risco Diaria` diario
-		JOIN `tabClassificacao Diaria Nivel` linha
-			ON linha.parent = diario.name AND linha.parenttype = 'Classificacao de Risco Diaria'
+		FROM `tabGestor Daily Risk Classification` diario
+		JOIN `tabGestor Daily Risk Classification Level Item` linha
+			ON linha.parent = diario.name AND linha.parenttype = 'Gestor Daily Risk Classification'
 		WHERE diario.unidade = %(unidade)s
 			AND diario.data BETWEEN %(data_inicio)s AND %(data_fim)s
 			AND diario.docstatus = 1
@@ -46,7 +46,7 @@ def execute(filters=None):
 	total = frappe.db.sql(
 		"""
 		SELECT COALESCE(SUM(total_classificados), 0)
-		FROM `tabClassificacao de Risco Diaria`
+		FROM `tabGestor Daily Risk Classification`
 		WHERE unidade = %(unidade)s
 			AND data BETWEEN %(data_inicio)s AND %(data_fim)s
 			AND docstatus = 1
@@ -77,9 +77,9 @@ def get_chart(data, params):
 	for row in frappe.db.sql(
 		"""
 		SELECT linha.nivel, linha.cor
-		FROM `tabClassificacao de Risco Diaria` diario
-		JOIN `tabClassificacao Diaria Nivel` linha
-			ON linha.parent = diario.name AND linha.parenttype = 'Classificacao de Risco Diaria'
+		FROM `tabGestor Daily Risk Classification` diario
+		JOIN `tabGestor Daily Risk Classification Level Item` linha
+			ON linha.parent = diario.name AND linha.parenttype = 'Gestor Daily Risk Classification'
 		WHERE diario.unidade = %(unidade)s
 			AND diario.data BETWEEN %(data_inicio)s AND %(data_fim)s
 			AND diario.docstatus = 1
@@ -111,7 +111,7 @@ def get_columns():
 			"fieldname": "protocolo",
 			"label": _("Protocolo"),
 			"fieldtype": "Link",
-			"options": "Protocolo de Triagem",
+			"options": "Gestor Triage Protocol",
 			"width": 220,
 		},
 		{"fieldname": "nivel", "label": _("Nível"), "fieldtype": "Data", "width": 150},

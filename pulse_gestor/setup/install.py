@@ -60,7 +60,7 @@ DOCUMENT_NUMBER_CARDS = (
 	("Gestor Expired Documents", "Vencidos"),
 )
 
-INDICATORS_ENTRY_DOCTYPE = "Classificacao de Risco Diaria"
+INDICATORS_ENTRY_DOCTYPE = "Gestor Daily Risk Classification"
 INDICATORS_REPORT = "Gestor Risk Classification Tally"
 INDICATORS_REPORT_LEGACY = "Apuração de Classificação de Risco"
 COMMITTEES_BLOCKS_DIR = Path(__file__).resolve().parent.parent / "comissoes" / "custom_blocks"
@@ -263,16 +263,16 @@ def ensure_classification_import_permissions():
 
 def backfill_daily_classification_colors():
 	"""Store the protocol's current color on old rows that have no color yet."""
-	if not frappe.db.exists("DocType", "Classificacao Diaria Nivel"):
+	if not frappe.db.exists("DocType", "Gestor Daily Risk Classification Level Item"):
 		return
-	if not frappe.db.has_column("Classificacao Diaria Nivel", "cor"):
+	if not frappe.db.has_column("Gestor Daily Risk Classification Level Item", "cor"):
 		return
 
 	rows = frappe.db.sql(
 		"""
 		SELECT linha.name, linha.nivel, diario.protocolo
-		FROM `tabClassificacao Diaria Nivel` linha
-		JOIN `tabClassificacao de Risco Diaria` diario ON diario.name = linha.parent
+		FROM `tabGestor Daily Risk Classification Level Item` linha
+		JOIN `tabGestor Daily Risk Classification` diario ON diario.name = linha.parent
 		WHERE linha.cor IS NULL OR linha.cor = ''
 		""",
 		as_dict=True,
@@ -282,7 +282,7 @@ def backfill_daily_classification_colors():
 		key = (row.protocolo, row.nivel)
 		if key not in colors:
 			level = frappe.get_all(
-				"Protocolo Nivel",
+				"Gestor Triage Protocol Level Item",
 				filters={"parent": row.protocolo, "nome_nivel": row.nivel},
 				fields=["cor"],
 				order_by="ordem asc",
@@ -291,22 +291,26 @@ def backfill_daily_classification_colors():
 			colors[key] = level[0].cor if level else None
 		if colors[key]:
 			frappe.db.set_value(
-				"Classificacao Diaria Nivel", row.name, "cor", colors[key], update_modified=False
+				"Gestor Daily Risk Classification Level Item",
+				row.name,
+				"cor",
+				colors[key],
+				update_modified=False,
 			)
 
 
 def backfill_daily_classification_times():
 	"""Fill the target of old rows with the value available in the protocol."""
-	if not frappe.db.exists("DocType", "Classificacao Diaria Nivel"):
+	if not frappe.db.exists("DocType", "Gestor Daily Risk Classification Level Item"):
 		return
-	if not frappe.db.has_column("Classificacao Diaria Nivel", "tempo_snapshot_preenchido"):
+	if not frappe.db.has_column("Gestor Daily Risk Classification Level Item", "tempo_snapshot_preenchido"):
 		return
 
 	rows = frappe.db.sql(
 		"""
 		SELECT linha.name, linha.idx, linha.nivel, diario.protocolo
-		FROM `tabClassificacao Diaria Nivel` linha
-		JOIN `tabClassificacao de Risco Diaria` diario ON diario.name = linha.parent
+		FROM `tabGestor Daily Risk Classification Level Item` linha
+		JOIN `tabGestor Daily Risk Classification` diario ON diario.name = linha.parent
 		WHERE linha.tempo_snapshot_preenchido = 0
 		""",
 		as_dict=True,
@@ -315,8 +319,8 @@ def backfill_daily_classification_times():
 	for row in rows:
 		if row.protocolo not in levels_by_protocol:
 			levels_by_protocol[row.protocolo] = frappe.get_all(
-				"Protocolo Nivel",
-				filters={"parent": row.protocolo, "parenttype": "Protocolo de Triagem"},
+				"Gestor Triage Protocol Level Item",
+				filters={"parent": row.protocolo, "parenttype": "Gestor Triage Protocol"},
 				fields=["nome_nivel", "tempo_maximo_espera_min"],
 				order_by="ordem asc",
 			)
@@ -328,7 +332,7 @@ def backfill_daily_classification_times():
 			level = matching[0] if len(matching) == 1 else None
 		if level:
 			frappe.db.set_value(
-				"Classificacao Diaria Nivel",
+				"Gestor Daily Risk Classification Level Item",
 				row.name,
 				{
 					"tempo_maximo_espera_min": level.tempo_maximo_espera_min,
@@ -350,7 +354,7 @@ def ensure_ascii_indicators_report():
 		"Report",
 		INDICATORS_REPORT_LEGACY,
 		["module", "ref_doctype", "is_standard"],
-	) != ("Indicadores", "Classificacao de Risco Diaria", "Yes"):
+	) != ("Indicadores", "Gestor Daily Risk Classification", "Yes"):
 		return
 
 	# A direct swap looks like an existing name in this collation; use an intermediate name.

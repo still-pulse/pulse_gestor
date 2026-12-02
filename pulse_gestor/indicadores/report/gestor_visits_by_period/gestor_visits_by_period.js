@@ -26,7 +26,7 @@ frappe.query_reports["Gestor Visits by Period"] = {
 			fieldname: "especialidade",
 			label: __("Especialidade"),
 			fieldtype: "Link",
-			options: "Especialidade",
+			options: "Gestor Medical Specialty",
 		},
 	],
 };

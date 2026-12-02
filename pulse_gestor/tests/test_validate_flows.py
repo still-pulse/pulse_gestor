@@ -20,9 +20,11 @@ except ImportError:  # assinatura_eletronica (optional) not installed
 	CommitteeMeetingProfile = None
 
 CLASSIFICATION_MODULE = (
-	"pulse_gestor.indicadores.doctype.classificacao_de_risco_diaria.classificacao_de_risco_diaria"
+	"pulse_gestor.indicadores.doctype.gestor_daily_risk_classification.gestor_daily_risk_classification"
 )
-VISIT_MODULE = "pulse_gestor.indicadores.doctype.atendimento_medico_diario.atendimento_medico_diario"
+VISIT_MODULE = (
+	"pulse_gestor.indicadores.doctype.gestor_daily_medical_attendance.gestor_daily_medical_attendance"
+)
 
 
 class TestValidateFlows(FrappeTestCase):
@@ -49,7 +51,7 @@ class TestValidateFlows(FrappeTestCase):
 				{"nivel": "Verde", "cor": "#00ff00", "tempo_maximo_espera_min": 120},
 			],
 		}
-		doc = frappe.new_doc("Classificacao de Risco Diaria")
+		doc = frappe.new_doc("Gestor Daily Risk Classification")
 		doc.update({"unidade": "Unidade Teste", "data": "2099-01-31"})
 		with (
 			patch(f"{CLASSIFICATION_MODULE}.resolve_protocol_and_levels", return_value=resolved),
@@ -63,7 +65,7 @@ class TestValidateFlows(FrappeTestCase):
 
 	def test_daily_visit_validate_loads_specialties_and_totals(self):
 		resolved = {"vigencia": "VIG-1", "especialidades": [{"especialidade": "Clinica"}]}
-		doc = frappe.new_doc("Atendimento Medico Diario")
+		doc = frappe.new_doc("Gestor Daily Medical Attendance")
 		doc.update({"unidade": "Unidade Teste", "data": "2098-01-31"})
 		with (
 			patch(f"{VISIT_MODULE}.resolve_validity_and_specialties", return_value=resolved),
