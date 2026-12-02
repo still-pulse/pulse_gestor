@@ -45,7 +45,7 @@
 			"type": "Link",
 			"label": "Protocolos de Triagem",
 			"link_type": "DocType",
-			"link_to": "Protocolo de Triagem",
+			"link_to": "Gestor Triage Protocol",
 			"link_count": 0,
 			"hidden": 0,
 			"onboard": 1
@@ -54,7 +54,7 @@
 			"type": "Link",
 			"label": "Vigências por Unidade",
 			"link_type": "DocType",
-			"link_to": "Unidade Protocolo Vigencia",
+			"link_to": "Gestor Unit Triage Protocol Period",
 			"link_count": 0,
 			"hidden": 0,
 			"onboard": 1
@@ -63,7 +63,7 @@
 			"type": "Link",
 			"label": "Classificações de Risco Diárias",
 			"link_type": "DocType",
-			"link_to": "Classificacao de Risco Diaria",
+			"link_to": "Gestor Daily Risk Classification",
 			"link_count": 0,
 			"hidden": 0,
 			"onboard": 1
@@ -79,7 +79,7 @@
 			"type": "Link",
 			"label": "Especialidades",
 			"link_type": "DocType",
-			"link_to": "Especialidade",
+			"link_to": "Gestor Medical Specialty",
 			"link_count": 0,
 			"hidden": 0,
 			"onboard": 1
@@ -88,7 +88,7 @@
 			"type": "Link",
 			"label": "Vigências de Especialidades",
 			"link_type": "DocType",
-			"link_to": "Unidade Especialidade Vigencia",
+			"link_to": "Gestor Unit Specialty Period",
 			"link_count": 0,
 			"hidden": 0,
 			"onboard": 1
@@ -97,7 +97,7 @@
 			"type": "Link",
 			"label": "Atendimentos Médicos Diários",
 			"link_type": "DocType",
-			"link_to": "Atendimento Medico Diario",
+			"link_to": "Gestor Daily Medical Attendance",
 			"link_count": 0,
 			"hidden": 0,
 			"onboard": 1

@@ -23,9 +23,9 @@ def execute(filters=None):
 			SUM(linha.quantidade) AS quantidade,
 			COUNT(DISTINCT CASE WHEN linha.quantidade > 0 THEN diario.data END) AS dias_com_atendimento,
 			COUNT(DISTINCT diario.data) AS dias_lancados
-		FROM `tabAtendimento Medico Diario` diario
-		JOIN `tabAtendimento Medico Diario Especialidade` linha
-			ON linha.parent = diario.name AND linha.parenttype = 'Atendimento Medico Diario'
+		FROM `tabGestor Daily Medical Attendance` diario
+		JOIN `tabGestor Daily Medical Attendance Specialty Item` linha
+			ON linha.parent = diario.name AND linha.parenttype = 'Gestor Daily Medical Attendance'
 		WHERE diario.unidade = %(unidade)s
 			AND diario.data BETWEEN %(data_inicio)s AND %(data_fim)s
 			AND diario.docstatus = 1
@@ -44,7 +44,7 @@ def execute(filters=None):
 
 	dias_lancados = frappe.db.sql(
 		"""
-		SELECT COUNT(DISTINCT data) FROM `tabAtendimento Medico Diario`
+		SELECT COUNT(DISTINCT data) FROM `tabGestor Daily Medical Attendance`
 		WHERE unidade = %(unidade)s AND data BETWEEN %(data_inicio)s AND %(data_fim)s AND docstatus = 1
 		""",
 		params,
@@ -86,7 +86,7 @@ def get_columns():
 			"fieldname": "especialidade",
 			"label": _("Especialidade"),
 			"fieldtype": "Link",
-			"options": "Especialidade",
+			"options": "Gestor Medical Specialty",
 			"width": 240,
 		},
 		{"fieldname": "quantidade", "label": _("Atendimentos"), "fieldtype": "Int", "width": 130},
