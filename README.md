@@ -27,15 +27,19 @@ Current version: **1.0.2** (`pulse_gestor/__init__.py` and `hooks.py`). History 
 
 ### Indicators
 
-- **Triage**: **Protocolo de Triagem** (triage protocol) with levels (color and time of each scale, child table
-  *Protocolo Nivel*) and **Unidade Protocolo Vigencia**, which associates each unit with a protocol per period. End
+- **Triage**: **Gestor Triage Protocol** (shown as *Protocolo de Triagem*) with levels (color and time of each scale,
+  child table *Gestor Triage Protocol Level Item*) and **Gestor Unit Triage Protocol Period** (*Unidade Protocolo
+  Vigência*), which associates each unit with a protocol per period. End
   dates are inclusive, an empty end date means an open-ended period and periods of the same unit cannot overlap.
-- **Classificacao de Risco Diaria** (daily risk classification): entry of patients classified by level, per unit and
+- **Gestor Daily Risk Classification** (*Classificação de Risco Diária*): entry of patients classified by level, per unit and
   date. The server resolves the protocol in force, requires one row per level in protocol order and recalculates the
   total. Allows **bulk import** through Data Import.
-- **Medical visits**: **Especialidade**, **Unidade Especialidade Vigencia** (specialties served by the unit in a
-  period) and **Atendimento Medico Diario** (quantity per specialty, submittable, one non-cancelled entry per unit and
-  date).
+- **Medical visits**: **Gestor Medical Specialty** (*Especialidade*), **Gestor Unit Specialty Period** (*Unidade
+  Especialidade Vigência*, specialties served by the unit in a period, child table *Gestor Unit Specialty Period Item*)
+  and **Gestor Daily Medical Attendance** (*Atendimento Médico Diário*, quantity per specialty in the child table
+  *Gestor Daily Medical Attendance Specialty Item*, submittable, one non-cancelled entry per unit and date).
+- The DocType names are English with the `Gestor` prefix since Phase 2 wave 1 (patch `s02_rename_indicator_doctypes`,
+  [ADR-006](docs/adr-006-phase-2-indicator-doctypes.md)); users see the pt-BR names from `translations/`.
 - **Reports**: *Gestor Risk Classification Tally* and *Gestor Visits by Period* (totals per specialty,
   percentage, days with visits, daily average per entered day and chart). Only submitted entries count in the tallies.
 
@@ -127,14 +131,14 @@ Unidade*, set the alert days, the e-mail template and the recipients.
 
 ## Usage: daily medical visits
 
-1. **Especialidade**: register each specialty once.
-2. **Unidade Especialidade Vigencia**: choose the unit, the period and the specialties served in it.
-3. **Atendimento Medico Diario**: enter unit and date; the app loads the specialties in force and you only fill in the
+1. **Especialidade** (`Gestor Medical Specialty`): register each specialty once.
+2. **Unidade Especialidade Vigência** (`Gestor Unit Specialty Period`): choose the unit, the period and the specialties served in it.
+3. **Atendimento Médico Diário** (`Gestor Daily Medical Attendance`): enter unit and date; the app loads the specialties in force and you only fill in the
    **Quantidade**. Use **Submit** to finish the entry.
 
 ## Usage: bulk import of the risk classification
 
-In the **Classificacao de Risco Diaria** list, use **Import** and download the Data Import template. Enter **Unidade**
+In the **Classificação de Risco Diária** list (`Gestor Daily Risk Classification`), use **Import** and download the Data Import template. Enter **Unidade**
 and **Data** on the first row of each entry and fill the **Níveis classificados** table with one row per level, in the
 order of the protocol in force. Check **Submit after import** to include the entries in the tallies.
 
@@ -142,7 +146,7 @@ order of the protocol in force. Check **Submit after import** to include the ent
 
 Counts from `git ls-files`: 23 DocTypes (14 standalone, 1 of them Single, and 9 child tables), 5 Script Reports, 6 print
 formats, 6 Committee Number Cards (`comissoes/number_card`) and 3 Documentation ones (`fixtures/number_card.json`),
-2 daily jobs, 7 patches and 46 tests in 11 files.
+2 daily jobs, 9 patches and 89 tests in 20 files.
 
 ```text
 pulse_gestor/

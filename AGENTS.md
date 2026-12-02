@@ -8,20 +8,22 @@ and [`clm/docs/fixtures-and-migrations.md`](https://github.com/still-pulse/clm/b
 - Identifiers (functions, modules, variables, files), comments, docstrings, documentation and commit messages are
   written in **English** (snake_case; classes PascalCase). User-facing labels and messages stay pt-BR and are
   translated through `translations/`.
-- New DocTypes carry the app prefix (`Pulse Gestor `), with the folder in snake_case. Roles created by the app are
-  prefixed with the app name (`Pulse Gestor Manager`, `Pulse Gestor Viewer`).
+- New DocTypes carry the app prefix (`Gestor `, the domain prefix of `clm/docs/naming-conventions.md`), with the folder
+  in snake_case. Roles created by the app are prefixed with the app name (`Pulse Gestor Manager`, `Pulse Gestor
+  Viewer`); renaming the roles is out of scope of Phase 2 so far.
 - Reports, Print Formats and Workspaces have **ASCII-only** names (accents only in `label`).
 - Custom Fields on `Employee`/`Designation` (and other core DocTypes) are `custom_pulse_gestor_<meaning>`.
 - New patches are named `sNN_<action_in_snake_case>` in `pulse_gestor/patches/` (next free number), idempotent,
   registered in `patches.txt`; existing patches are never renamed or edited.
 - Renames of persisted names (DocTypes, fieldnames, roles, record names, Custom Fields) are Phase 2 work and need
-  their own patch. Today the legacy DocTypes, fieldnames and the Custom Fields on `Asset`/`Location` are still in
-  Portuguese.
+  their own patch. The ten Indicadores DocTypes carry the `Gestor` names since wave 1
+  ([ADR-006](docs/adr-006-phase-2-indicator-doctypes.md)); the Comissoes and Documentacao DocTypes, the fieldnames and
+  the Custom Fields on `Asset`/`Location` are still in Portuguese.
 
 ## App memory
 
-- In this app, the unit is the ERPNext `Company` DocType. The `unidade` field of `Unidade Protocolo Vigencia` points to it.
-- `Protocolo Nivel` is a child table of `Protocolo de Triagem`; it gets no navigation link of its own in the Workspace.
+- In this app, the unit is the ERPNext `Company` DocType. The `unidade` field of `Gestor Unit Triage Protocol Period` points to it.
+- `Gestor Triage Protocol Level Item` is a child table of `Gestor Triage Protocol`; it gets no navigation link of its own in the Workspace.
 - A link card in a Workspace needs **two** parts: `Card Break` and `Link` rows in `links`, and a `type: "card"` block in
   `content` whose `card_name` equals the `Card Break` label. Shortcuts in `shortcuts` do not create the card.
 - New navigable DocTypes must include full `System Manager` and `Administrator` permissions. In Workspaces with role
@@ -36,10 +38,10 @@ and [`clm/docs/fixtures-and-migrations.md`](https://github.com/still-pulse/clm/b
 - All technical identifiers of DocTypes, Reports and routes must use ASCII only, with no accents, cedilla or other
   special characters. This includes `name`/`report_name`, `frappe.query_reports` keys, `link_to` in the Workspace and
   directory names. Labels visible to the user may have accents. Check this rule before migrating new metadata.
-- `Classificacao de Risco Diaria` resolves the protocol by the unit's validity period on the date and requires one row
+- `Gestor Daily Risk Classification` resolves the protocol by the unit's validity period on the date and requires one row
   per level, in protocol order. The server recalculates the total and validates the quantities; the screen only
   anticipates the filling.
-- `Protocolo Nivel` and `Classificacao Diaria Nivel` use `editable_grid=1`. The color is stored on the daily row when
+- `Gestor Triage Protocol Level Item` and `Gestor Daily Risk Classification Level Item` use `editable_grid=1`. The color is stored on the daily row when
   the entry is generated, and migration fills old rows without color using the protocol available at that moment.
 - The Frappe grid reserves a final cell for each row's action, aligned with the settings icon in the header. When hiding
   the expand action, keep that cell empty; removing it misaligns the columns. For the colored strip, use an inner

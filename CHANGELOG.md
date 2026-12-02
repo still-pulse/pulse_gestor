@@ -30,6 +30,18 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
 
 ## Unreleased
 
+- Indicadores DocTypes renamed to English with the `Gestor` prefix (Phase 2 wave 1, patch
+  `s02_rename_indicator_doctypes` in `[pre_model_sync]`; see `docs/adr-006-phase-2-indicator-doctypes.md`):
+  `Atendimento Medico Diario` -> `Gestor Daily Medical Attendance`, `Atendimento Medico Diario Especialidade` ->
+  `Gestor Daily Medical Attendance Specialty Item`, `Classificacao de Risco Diaria` -> `Gestor Daily Risk
+  Classification`, `Classificacao Diaria Nivel` -> `Gestor Daily Risk Classification Level Item`, `Especialidade` ->
+  `Gestor Medical Specialty`, `Protocolo de Triagem` -> `Gestor Triage Protocol`, `Protocolo Nivel` -> `Gestor Triage
+  Protocol Level Item`, `Unidade Especialidade Vigencia` -> `Gestor Unit Specialty Period`, `Vigencia Especialidade`
+  -> `Gestor Unit Specialty Period Item`, `Unidade Protocolo Vigencia` -> `Gestor Unit Triage Protocol Period`. Folders,
+  controllers, reports, Workspace links and tests follow; the pt-BR names come from `translations/`. The old dotted
+  paths of the two whitelisted endpoints (`fetch_validity_and_specialties`, `fetch_protocol_and_levels`) stay as
+  deprecated aliases. Desk routes change (`/app/gestor-daily-risk-classification`...).
+- `AGENTS.md`: the DocType prefix of the app is `Gestor ` (was documented as `Pulse Gestor `); role names unchanged.
 - Compatibility with the `assinatura_eletronica` Phase 2 DocType names: new `pulse_gestor/signature_names.py`
   (`signature_doctype(new, old)`, `sign_template_doctype()`, cached per request) resolves `Sign Template` or
   `Modelo de Assinatura`, whichever exists. `ensure_signature_templates` and the custody term print formats
