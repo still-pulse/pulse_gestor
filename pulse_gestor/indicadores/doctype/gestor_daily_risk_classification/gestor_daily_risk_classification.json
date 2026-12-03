@@ -12,7 +12,8 @@
 		"total_classificados",
 		"lancado_por",
 		"criado_em",
-		"status"
+		"status",
+		"amended_from"
 	],
 	"fields": [
 		{
@@ -78,10 +79,20 @@
 			"read_only": 1,
 			"in_list_view": 1,
 			"in_standard_filter": 1
+		},
+		{
+			"fieldname": "amended_from",
+			"fieldtype": "Link",
+			"label": "Amended From",
+			"no_copy": 1,
+			"options": "Gestor Daily Risk Classification",
+			"print_hide": 1,
+			"read_only": 1,
+			"search_index": 1
 		}
 	],
 	"links": [],
-	"modified": "2026-12-02 12:00:00.000000",
+	"modified": "2026-12-03 12:00:00.000000",
 	"modified_by": "Administrator",
 	"module": "Indicadores",
 	"name": "Gestor Daily Risk Classification",

@@ -49,6 +49,45 @@ class TestGestorDailyRiskClassification(FrappeTestCase):
 		finally:
 			frappe.set_user(anterior)
 
+	def test_cancel_and_amend(self):
+		unidade = frappe.get_all("Company", fields=["name"], order_by="name asc", limit=1)[0].name
+		protocolo = frappe.get_doc(
+			{
+				"doctype": "Gestor Triage Protocol",
+				"nome_protocolo": f"Teste emenda {uuid4().hex[:10]}",
+				"niveis": [
+					{"ordem": 1, "nome_nivel": "Vermelho", "cor": "#CB2929", "tempo_maximo_espera_min": 0},
+				],
+			}
+		).insert()
+		frappe.get_doc(
+			{
+				"doctype": "Gestor Unit Triage Protocol Period",
+				"unidade": unidade,
+				"protocolo": protocolo.name,
+				"data_inicio_vigencia": "2095-01-01",
+				"data_fim_vigencia": "2095-01-31",
+			}
+		).insert()
+		original = frappe.get_doc(
+			{"doctype": "Gestor Daily Risk Classification", "unidade": unidade, "data": "2095-01-15"}
+		).insert()
+		original.niveis_classificados[0].qtd_pacientes_classificados = 5
+		original.save()
+		original.submit()
+		original.cancel()
+		self.assertEqual(original.docstatus, 2)
+
+		amended = frappe.copy_doc(original)
+		amended.docstatus = 0
+		amended.amended_from = original.name
+		amended.insert()
+		self.assertEqual(amended.amended_from, original.name)
+		self.assertEqual(amended.name, f"{original.name}-1")
+		self.assertEqual(amended.total_classificados, 5)
+		amended.submit()
+		self.assertEqual(amended.status, "Enviado")
+
 	def test_resolucao_linhas_total_e_envio(self):
 		unidade = frappe.get_all("Company", fields=["name"], order_by="name asc", limit=1)[0].name
 		protocolo = frappe.get_doc(
