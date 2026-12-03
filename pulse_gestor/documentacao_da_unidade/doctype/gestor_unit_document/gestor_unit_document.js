@@ -1,7 +1,7 @@
 // Copyright (c) 2026, StillPulse Tecnologia LTDA and contributors
 // For license information, please see license.txt
 
-frappe.ui.form.on("Documentacao da Unidade", {
+frappe.ui.form.on("Gestor Unit Document", {
 	setup(frm) {
 		frm.set_query("tipo_documento", () => ({
 			filters: { ativo: 1 },

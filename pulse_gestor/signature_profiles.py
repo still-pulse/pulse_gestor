@@ -32,7 +32,7 @@ except ImportError:  # optional app: the module stays importable without it
 
 
 def get_committee_name(doc):
-	return frappe.db.get_value("Tipo de Comissao", doc.tipo_comissao, "nome_tipo") or doc.tipo_comissao
+	return frappe.db.get_value("Gestor Committee Type", doc.tipo_comissao, "nome_tipo") or doc.tipo_comissao
 
 
 def member_recipient(name):

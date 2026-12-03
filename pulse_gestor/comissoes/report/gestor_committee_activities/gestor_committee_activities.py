@@ -31,9 +31,9 @@ MEETINGS_SQL = """
 		(SELECT COUNT(*) FROM `tabComissao Reuniao Participante` p
 			WHERE p.parent = reuniao.name AND p.parenttype = 'Reuniao de Comissao') AS convocados
 	FROM `tabReuniao de Comissao` reuniao
-	LEFT JOIN `tabTipo de Comissao` tipo ON tipo.name = reuniao.tipo_comissao
-	LEFT JOIN `tabCategoria de Comissao` categoria ON categoria.name = tipo.categoria_comissao
-	LEFT JOIN `tabMandato de Comissao` mandato ON mandato.name = reuniao.mandato_comissao
+	LEFT JOIN `tabGestor Committee Type` tipo ON tipo.name = reuniao.tipo_comissao
+	LEFT JOIN `tabGestor Committee Category` categoria ON categoria.name = tipo.categoria_comissao
+	LEFT JOIN `tabGestor Committee Term` mandato ON mandato.name = reuniao.mandato_comissao
 	LEFT JOIN `tabComissao Pauta Item` pauta
 		ON pauta.parent = reuniao.name AND pauta.parenttype = 'Reuniao de Comissao'
 		AND %(incluir_pauta)s = 1

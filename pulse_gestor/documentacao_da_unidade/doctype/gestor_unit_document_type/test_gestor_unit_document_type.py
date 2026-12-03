@@ -4,5 +4,5 @@
 from frappe.tests.utils import FrappeTestCase
 
 
-class TestTipodeDocumentodaUnidade(FrappeTestCase):
+class TestGestorUnitDocumentType(FrappeTestCase):
 	pass

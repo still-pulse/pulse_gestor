@@ -11,7 +11,7 @@
 			"type": "Link",
 			"label": "Documentos da Unidade",
 			"link_type": "DocType",
-			"link_to": "Documentacao da Unidade",
+			"link_to": "Gestor Unit Document",
 			"link_count": 0,
 			"hidden": 0,
 			"onboard": 1
@@ -20,7 +20,7 @@
 			"type": "Link",
 			"label": "Tipos de Documento",
 			"link_type": "DocType",
-			"link_to": "Tipo de Documento da Unidade",
+			"link_to": "Gestor Unit Document Type",
 			"link_count": 0,
 			"hidden": 0,
 			"onboard": 1
@@ -29,7 +29,7 @@
 			"type": "Link",
 			"label": "Configurações",
 			"link_type": "DocType",
-			"link_to": "Configuracoes Documentos da Unidade",
+			"link_to": "Gestor Unit Document Settings",
 			"link_count": 0,
 			"hidden": 0,
 			"onboard": 0
@@ -140,7 +140,7 @@
 			"type": "Link",
 			"label": "Mandatos de Comissão",
 			"link_type": "DocType",
-			"link_to": "Mandato de Comissao",
+			"link_to": "Gestor Committee Term",
 			"link_count": 0,
 			"hidden": 0,
 			"onboard": 1
@@ -174,7 +174,7 @@
 			"type": "Link",
 			"label": "Categorias de Comissão",
 			"link_type": "DocType",
-			"link_to": "Categoria de Comissao",
+			"link_to": "Gestor Committee Category",
 			"link_count": 0,
 			"hidden": 0,
 			"onboard": 1
@@ -183,7 +183,7 @@
 			"type": "Link",
 			"label": "Tipos de Comissão",
 			"link_type": "DocType",
-			"link_to": "Tipo de Comissao",
+			"link_to": "Gestor Committee Type",
 			"link_count": 0,
 			"hidden": 0,
 			"onboard": 1

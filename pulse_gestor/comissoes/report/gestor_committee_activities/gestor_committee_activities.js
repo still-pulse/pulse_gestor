@@ -24,7 +24,7 @@ frappe.query_reports["Gestor Committee Activities"] = {
 			fieldname: "tipo_comissao",
 			label: __("Comissão"),
 			fieldtype: "Link",
-			options: "Tipo de Comissao",
+			options: "Gestor Committee Type",
 			get_query: () => {
 				const company = frappe.query_report.get_filter_value("empresa");
 				return company ? { filters: { empresa: company } } : {};

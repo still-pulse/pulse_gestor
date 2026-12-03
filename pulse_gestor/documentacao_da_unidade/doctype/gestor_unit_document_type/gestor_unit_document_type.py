@@ -7,7 +7,7 @@ from frappe.model.document import Document
 from frappe.utils import cstr
 
 
-class TipodeDocumentodaUnidade(Document):
+class GestorUnitDocumentType(Document):
 	def validate(self):
 		self.tipo = cstr(self.tipo).strip()
 		if not self.tipo:

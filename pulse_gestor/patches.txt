@@ -6,6 +6,7 @@ pulse_gestor.patches.rename_configuracoes_documentos_da_unidade
 pulse_gestor.patches.v0_9_0_atendimento_medico_diario
 pulse_gestor.patches.v0_9_2_renomeia_relatorio_de_atendimentos
 pulse_gestor.patches.s02_rename_indicator_doctypes
+pulse_gestor.patches.s04_rename_committee_and_unit_document_doctypes
 
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated

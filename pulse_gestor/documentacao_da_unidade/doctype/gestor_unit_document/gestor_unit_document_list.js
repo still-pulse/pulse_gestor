@@ -1,7 +1,7 @@
 // Copyright (c) 2026, StillPulse Tecnologia LTDA and contributors
 // For license information, please see license.txt
 
-frappe.listview_settings["Documentacao da Unidade"] = {
+frappe.listview_settings["Gestor Unit Document"] = {
 	add_fields: ["status", "possui_validade", "data_fim", "company", "tipo_documento"],
 	get_indicator(doc) {
 		if (doc.status === "Vencido") {

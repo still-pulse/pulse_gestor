@@ -10,7 +10,7 @@ import frappe
 
 WORKSPACE = "ERPNext Settings"
 CARD_LABEL = "Pulse Gestor"
-LINKS = [("Configuracoes Documentos da Unidade", "Configurações de Documentos da Unidade")]
+LINKS = [("Gestor Unit Document Settings", "Configurações de Documentos da Unidade")]
 
 
 def ensure_settings_card():

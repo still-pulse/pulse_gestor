@@ -27,14 +27,14 @@
 	],
 	"links": [
 		{
-			"link_doctype": "Tipo de Comissao",
+			"link_doctype": "Gestor Committee Type",
 			"link_fieldname": "categoria_comissao"
 		}
 	],
-	"modified": "2026-09-28 18:00:00.000000",
+	"modified": "2026-12-03 12:00:00.000000",
 	"modified_by": "Administrator",
 	"module": "Comissoes",
-	"name": "Categoria de Comissao",
+	"name": "Gestor Committee Category",
 	"owner": "Administrator",
 	"sort_field": "modified",
 	"sort_order": "DESC",

@@ -9,7 +9,7 @@ from frappe.utils import getdate, nowdate
 from pulse_gestor.utils import calculate_days_to_expiry, calculate_status, is_pdf
 
 
-class DocumentacaodaUnidade(Document):
+class GestorUnitDocument(Document):
 	def validate(self):
 		self._validate_type_active()
 		self._validate_validity()
@@ -19,7 +19,7 @@ class DocumentacaodaUnidade(Document):
 	def _validate_type_active(self):
 		if not self.tipo_documento:
 			return
-		is_active = frappe.db.get_value("Tipo de Documento da Unidade", self.tipo_documento, "ativo")
+		is_active = frappe.db.get_value("Gestor Unit Document Type", self.tipo_documento, "ativo")
 		if is_active is not None and not int(is_active):
 			frappe.throw(_("O tipo de documento {0} está inativo.").format(self.tipo_documento))
 
