@@ -12,3 +12,4 @@ pulse_gestor.patches.s02_rename_indicator_doctypes
 pulse_gestor.patches.v0_2_6_remove_triagem_fields
 pulse_gestor.patches.v0_4_0_empresa_no_tipo_de_comissao
 pulse_gestor.patches.v0_9_0_remove_metas_e_setor_especialidades
+pulse_gestor.patches.s03_sync_indicator_naming_series

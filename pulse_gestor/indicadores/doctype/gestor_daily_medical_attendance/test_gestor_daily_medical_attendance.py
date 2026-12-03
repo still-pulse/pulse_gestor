@@ -84,6 +84,28 @@ class TestGestorDailyMedicalAttendance(FrappeTestCase):
 		atendimento.submit()
 		self.assertEqual(atendimento.status, "Enviado")
 
+	def test_cancel_and_amend(self):
+		unidade, especialidades = self.preparar_cadastros()
+		self.criar_vigencia(unidade, especialidades, "2096-01-01", "2096-01-31")
+		original = frappe.get_doc(
+			{"doctype": "Gestor Daily Medical Attendance", "unidade": unidade, "data": "2096-01-15"}
+		).insert()
+		original.especialidades[0].quantidade = 3
+		original.save()
+		original.submit()
+		original.cancel()
+		self.assertEqual(original.docstatus, 2)
+
+		amended = frappe.copy_doc(original)
+		amended.docstatus = 0
+		amended.amended_from = original.name
+		amended.insert()
+		self.assertEqual(amended.amended_from, original.name)
+		self.assertEqual(amended.name, f"{original.name}-1")
+		self.assertEqual(amended.total_dia, 3)
+		amended.submit()
+		self.assertEqual(amended.status, "Enviado")
+
 	def test_relatorio_por_periodo(self):
 		unidade, especialidades = self.preparar_cadastros()
 		self.criar_vigencia(unidade, especialidades, "2097-01-01", "2097-12-31")
