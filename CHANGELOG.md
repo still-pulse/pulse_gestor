@@ -30,6 +30,14 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
 
 ## Unreleased
 
+- Fix: `Gestor Daily Medical Attendance` and `Gestor Daily Risk Classification` are submittable but had no
+  `amended_from` field, so Amend failed. Both now carry the standard `amended_from` field (additive; findings of the
+  Phase 2 wave 1 L5, 2026-12-03).
+- Fix: new patch `s03_sync_indicator_naming_series` (`[post_model_sync]`) raises the `tabSeries` counters of
+  `Gestor Daily Risk Classification`, `Gestor Daily Medical Attendance`, `Gestor Unit Specialty Period` and
+  `Gestor Unit Triage Protocol Period` to the highest existing record number per prefix (e.g. `CRD-2026-`). The
+  records had been created with explicit names, so new records collided (DuplicateEntryError). The naming format is
+  read from the DocType metadata, counters are never lowered and the patch is idempotent.
 - Docs: [ADR-006](docs/adr-006-phase-2-indicator-doctypes.md) (Phase 2 wave 1, Indicadores DocTypes) is accepted:
   L5 approved by the owner on 2026-12-03.
 - Indicadores DocTypes renamed to English with the `Gestor` prefix (Phase 2 wave 1, patch
