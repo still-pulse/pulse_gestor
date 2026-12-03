@@ -1,6 +1,6 @@
 # ADR-006 — Phase 2, wave 1: Indicadores DocTypes renamed to the `Gestor` prefix
 
-- Status: proposed (merge needs L5 on staging, by humans).
+- Status: accepted (L5 approved by the owner on 2026-12-03, run on a local production copy; ADR accepted by the owner on 2026-12-03)
 - Date: 2026-12-02
 - Map and prefix approved by the owner on 2026-12-02.
 

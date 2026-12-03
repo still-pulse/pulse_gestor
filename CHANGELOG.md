@@ -38,6 +38,8 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
   `Gestor Unit Triage Protocol Period` to the highest existing record number per prefix (e.g. `CRD-2026-`). The
   records had been created with explicit names, so new records collided (DuplicateEntryError). The naming format is
   read from the DocType metadata, counters are never lowered and the patch is idempotent.
+- Docs: [ADR-006](docs/adr-006-phase-2-indicator-doctypes.md) (Phase 2 wave 1, Indicadores DocTypes) is accepted:
+  L5 approved by the owner on 2026-12-03.
 - Indicadores DocTypes renamed to English with the `Gestor` prefix (Phase 2 wave 1, patch
   `s02_rename_indicator_doctypes` in `[pre_model_sync]`; see `docs/adr-006-phase-2-indicator-doctypes.md`):
   `Atendimento Medico Diario` -> `Gestor Daily Medical Attendance`, `Atendimento Medico Diario Especialidade` ->
