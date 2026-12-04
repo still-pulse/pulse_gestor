@@ -10,7 +10,7 @@ from frappe import _
 from frappe.utils import add_days, cint, date_diff, flt, get_datetime, getdate, now_datetime, nowdate
 
 MEETING = "Reuniao de Comissao"
-COMMITTEE_TERM = "Mandato de Comissao"
+COMMITTEE_TERM = "Gestor Committee Term"
 ACTIVE_STATUSES = ("Vigente", "Prorrogado")
 TERM_EXPIRY_WARNING_DAYS = 60
 NO_MEETING_DAYS = 90
@@ -31,7 +31,9 @@ def _active_terms() -> list[dict]:
 
 
 def _type_names() -> dict[str, str]:
-	return {t.name: t.nome_tipo for t in frappe.get_all("Tipo de Comissao", fields=["name", "nome_tipo"])}
+	return {
+		t.name: t.nome_tipo for t in frappe.get_all("Gestor Committee Type", fields=["name", "nome_tipo"])
+	}
 
 
 def _last_meeting_by_type() -> dict[str, object]:

@@ -7,7 +7,7 @@ from frappe.model.document import Document
 from frappe.utils import validate_email_address
 
 
-class ConfiguracoesDocumentosdaUnidade(Document):
+class GestorUnitDocumentSettings(Document):
 	def validate(self):
 		if int(self.dias_alerta_vencimento or 0) < 0:
 			frappe.throw(_("Os dias de alerta não podem ser negativos."))

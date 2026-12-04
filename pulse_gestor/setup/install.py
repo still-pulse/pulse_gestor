@@ -394,13 +394,13 @@ def ensure_roles():
 
 
 def ensure_settings():
-	if not frappe.db.exists("DocType", "Configuracoes Documentos da Unidade"):
+	if not frappe.db.exists("DocType", "Gestor Unit Document Settings"):
 		return
-	current = frappe.db.get_single_value("Configuracoes Documentos da Unidade", "dias_alerta_vencimento")
+	current = frappe.db.get_single_value("Gestor Unit Document Settings", "dias_alerta_vencimento")
 	if current is not None:
 		return
 	frappe.db.set_single_value(
-		"Configuracoes Documentos da Unidade",
+		"Gestor Unit Document Settings",
 		"dias_alerta_vencimento",
 		DEFAULT_ALERT_DAYS,
 	)
@@ -410,10 +410,10 @@ def sync_alert_days():
 	"""Mirror the deadline from the settings into the native Notification."""
 	if not frappe.db.exists("Notification", EXPIRING_NOTIFICATION):
 		return
-	if not frappe.db.exists("DocType", "Configuracoes Documentos da Unidade"):
+	if not frappe.db.exists("DocType", "Gestor Unit Document Settings"):
 		return
 
-	days = frappe.db.get_single_value("Configuracoes Documentos da Unidade", "dias_alerta_vencimento")
+	days = frappe.db.get_single_value("Gestor Unit Document Settings", "dias_alerta_vencimento")
 	if days is None:
 		days = DEFAULT_ALERT_DAYS
 	days = int(days)

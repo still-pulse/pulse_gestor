@@ -37,15 +37,15 @@
 			"fieldname": "destinatarios_vencimento",
 			"fieldtype": "Table",
 			"label": "Destinatários por empresa",
-			"options": "Destinatarios Vencimento Documento"
+			"options": "Gestor Unit Document Expiry Recipient Item"
 		}
 	],
 	"issingle": 1,
 	"links": [],
-	"modified": "2026-08-17 12:00:00.000000",
+	"modified": "2026-12-03 12:00:00.000000",
 	"modified_by": "Administrator",
 	"module": "Documentacao da Unidade",
-	"name": "Configuracoes Documentos da Unidade",
+	"name": "Gestor Unit Document Settings",
 	"owner": "Administrator",
 	"permissions": [
 		{

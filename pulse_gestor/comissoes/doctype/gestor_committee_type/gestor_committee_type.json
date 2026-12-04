@@ -20,7 +20,7 @@
 			"fieldname": "categoria_comissao",
 			"fieldtype": "Link",
 			"label": "Categoria",
-			"options": "Categoria de Comissao",
+			"options": "Gestor Committee Category",
 			"reqd": 1,
 			"in_list_view": 1,
 			"in_standard_filter": 1
@@ -80,21 +80,21 @@
 			"fieldname": "historico_regimento",
 			"fieldtype": "Table",
 			"label": "Histórico de alterações",
-			"options": "Comissao Regimento Alteracao",
+			"options": "Gestor Committee Bylaw Change Item",
 			"read_only": 1,
 			"no_copy": 1
 		}
 	],
 	"links": [
 		{
-			"link_doctype": "Mandato de Comissao",
+			"link_doctype": "Gestor Committee Term",
 			"link_fieldname": "tipo_comissao"
 		}
 	],
-	"modified": "2026-09-28 18:00:00.000000",
+	"modified": "2026-12-03 12:00:00.000000",
 	"modified_by": "Administrator",
 	"module": "Comissoes",
-	"name": "Tipo de Comissao",
+	"name": "Gestor Committee Type",
 	"owner": "Administrator",
 	"sort_field": "modified",
 	"sort_order": "DESC",

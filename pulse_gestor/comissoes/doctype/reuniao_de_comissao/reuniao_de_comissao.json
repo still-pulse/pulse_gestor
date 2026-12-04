@@ -44,7 +44,7 @@
 			"fieldname": "tipo_comissao",
 			"fieldtype": "Link",
 			"label": "Tipo de comissão",
-			"options": "Tipo de Comissao",
+			"options": "Gestor Committee Type",
 			"fetch_from": "membros_comissao.tipo_comissao",
 			"read_only": 1
 		},
@@ -52,7 +52,7 @@
 			"fieldname": "mandato_comissao",
 			"fieldtype": "Link",
 			"label": "Mandato de comissão",
-			"options": "Mandato de Comissao",
+			"options": "Gestor Committee Term",
 			"fetch_from": "membros_comissao.mandato_comissao",
 			"read_only": 1
 		},
@@ -118,7 +118,7 @@
 		}
 	],
 	"links": [],
-	"modified": "2026-10-14 00:00:00.000000",
+	"modified": "2026-12-03 12:00:00.000000",
 	"modified_by": "Administrator",
 	"module": "Comissoes",
 	"name": "Reuniao de Comissao",

@@ -6,7 +6,7 @@ from frappe.tests.utils import FrappeTestCase
 from pulse_gestor.utils import calculate_days_to_expiry, calculate_status, is_pdf
 
 
-class TestDocumentacaodaUnidade(FrappeTestCase):
+class TestGestorUnitDocument(FrappeTestCase):
 	def test_status_no_expiry(self):
 		self.assertEqual(calculate_status(0, "2026-01-01", "2026-08-17"), "Sem validade")
 

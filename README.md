@@ -13,13 +13,14 @@ Current version: **1.0.2** (`pulse_gestor/__init__.py` and `hooks.py`). History 
 
 ### Unit Documentation
 
-- **Tipo de Documento da Unidade** (unit document type): registry of the document types required from units.
-- **Documentacao da Unidade**: a document per unit, with a PDF attachment and optional validity. The status is
+- **Gestor Unit Document Type** (*Tipo de Documento da Unidade*): registry of the document types required from units.
+- **Gestor Unit Document** (*Documentação da Unidade*): a document per unit, with a PDF attachment and optional validity. The status is
   `Válido` (valid), `Vencido` (expired) or `Sem validade` (no expiry), with a count of days to expiry.
 - **Daily jobs**: recompute the status and days to expiry and queue e-mail notices at the configured lead time. The
   e-mail body uses the institutional layout of `clm` (`clm.clm.services.email_layout`), with the "Abrir documento"
   (open document) button, unless the Email Template already comes in that layout (`is_branded`).
-- **Configuracoes Documentos da Unidade** (settings): alert days, e-mail template and recipients per company. A
+- **Gestor Unit Document Settings** (*Configurações Documentos da Unidade*, Single): alert days, e-mail template and
+  recipients per company (child table *Gestor Unit Document Expiry Recipient Item*). A
   "Pulse Gestor" card in the **ERPNext Settings** Workspace leads to them (`setup/settings_workspace.py`, applied in
   `after_migrate`; the Gestor Workspace is restricted, ERPNext Settings is not).
 - `Documento da Unidade a Vencer` and `Documento da Unidade Vencido` Notifications, and Number Cards (total, valid and
@@ -45,8 +46,12 @@ Current version: **1.0.2** (`pulse_gestor/__init__.py` and `hooks.py`). History 
 
 ### Committees
 
-- **Categoria de Comissao**, **Tipo de Comissao** (company, bylaws with change history and a mandatory reason when
-  changing) and **Mandato de Comissao** (period and status).
+- **Gestor Committee Category** (*Categoria de Comissão*), **Gestor Committee Type** (*Tipo de Comissão*: company,
+  bylaws with change history in *Gestor Committee Bylaw Change Item* and a mandatory reason when changing) and
+  **Gestor Committee Term** (*Mandato de Comissão*: period and status). English names with the `Gestor` prefix since
+  Phase 2 wave 2 (patch `s04_rename_committee_and_unit_document_doctypes`,
+  [ADR-007](docs/adr-007-phase-2-committee-and-unit-document-doctypes.md)), together with the four Unit Documentation
+  DocTypes; users see the pt-BR names from `translations/`.
 - **Membros de Comissao** per term and **Reuniao de Comissao** with agenda, participants and attendance, resolutions
   and referrals; the participant list can be copied from the members.
 - **Convocation** through the meeting's *Convocar membros* button, by WhatsApp, e-mail or both, according to each

@@ -17,8 +17,10 @@ and [`clm/docs/fixtures-and-migrations.md`](https://github.com/still-pulse/clm/b
   registered in `patches.txt`; existing patches are never renamed or edited.
 - Renames of persisted names (DocTypes, fieldnames, roles, record names, Custom Fields) are Phase 2 work and need
   their own patch. The ten Indicadores DocTypes carry the `Gestor` names since wave 1
-  ([ADR-006](docs/adr-006-phase-2-indicator-doctypes.md)); the Comissoes and Documentacao DocTypes, the fieldnames and
-  the Custom Fields on `Asset`/`Location` are still in Portuguese.
+  ([ADR-006](docs/adr-006-phase-2-indicator-doctypes.md)); the four committee registry DocTypes and the four Unit
+  Documentation DocTypes since wave 2 ([ADR-007](docs/adr-007-phase-2-committee-and-unit-document-doctypes.md)). The
+  committee meeting/member DocTypes (wave 3), the Module Defs, the fieldnames and the Custom Fields on `Asset`/`Location`
+  are still in Portuguese.
 
 ## App memory
 

@@ -11,7 +11,7 @@ from frappe.utils import add_days, escape_html, get_url_to_form, nowdate, strip_
 
 from pulse_gestor.utils import calculate_days_to_expiry, calculate_status
 
-DOCTYPE = "Documentacao da Unidade"
+DOCTYPE = "Gestor Unit Document"
 
 
 def update_document_statuses():
@@ -45,7 +45,7 @@ def update_document_statuses():
 
 def send_expiry_notices():
 	"""Queue one notice per document at the configured lead time, for the matching company."""
-	settings = frappe.get_single("Configuracoes Documentos da Unidade")
+	settings = frappe.get_single("Gestor Unit Document Settings")
 	if not settings.modelo_email_vencimento or not settings.destinatarios_vencimento:
 		return
 

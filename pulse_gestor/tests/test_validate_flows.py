@@ -29,13 +29,13 @@ VISIT_MODULE = (
 
 class TestValidateFlows(FrappeTestCase):
 	def test_unit_documentation_validate_sets_status(self):
-		doc = frappe.new_doc("Documentacao da Unidade")
+		doc = frappe.new_doc("Gestor Unit Document")
 		doc.update({"possui_validade": 0, "arquivo_pdf": "/private/files/alvara.pdf"})
 		doc.validate()
 		self.assertEqual(doc.status, "Sem validade")
 
 	def test_committee_type_validate_records_bylaws_history(self):
-		doc = frappe.new_doc("Tipo de Comissao")
+		doc = frappe.new_doc("Gestor Committee Type")
 		doc.update({"nome_tipo": " Teste unitario ", "regimento": "<p>Texto</p>"})
 		with patch("frappe.db.exists", return_value=None):
 			doc.validate()

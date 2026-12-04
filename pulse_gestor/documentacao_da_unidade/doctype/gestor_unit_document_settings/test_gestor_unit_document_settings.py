@@ -10,9 +10,9 @@ from frappe.tests.utils import FrappeTestCase
 from pulse_gestor.tasks import send_expiry_notices
 
 
-class TestConfiguracoesDocumentosdaUnidade(FrappeTestCase):
+class TestGestorUnitDocumentSettings(FrappeTestCase):
 	def test_recipients_require_template_and_valid_emails(self):
-		settings = frappe.get_single("Configuracoes Documentos da Unidade")
+		settings = frappe.get_single("Gestor Unit Document Settings")
 		settings.modelo_email_vencimento = None
 		settings.set("destinatarios_vencimento", [])
 		settings.append("destinatarios_vencimento", {"company": "Empresa A", "emails": "a@example.com"})
@@ -61,6 +61,6 @@ class TestConfiguracoesDocumentosdaUnidade(FrappeTestCase):
 			recipients=["a@example.com", "b@example.com"],
 			subject="Assunto",
 			message="Corpo",
-			reference_doctype="Documentacao da Unidade",
+			reference_doctype="Gestor Unit Document",
 			reference_name="DOC-1",
 		)

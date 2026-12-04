@@ -1,5 +1,5 @@
 from frappe.model.document import Document
 
 
-class MandatodeComissao(Document):
+class GestorCommitteeBylawChangeItem(Document):
 	pass

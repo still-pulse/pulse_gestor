@@ -5,12 +5,12 @@
 
 {#- Committee Type name (the main reference of the meeting documents). -#}
 {%- macro commission_name(doc) -%}
-	{{- (frappe.db.get_value("Tipo de Comissao", doc.tipo_comissao, "nome_tipo") or doc.tipo_comissao) if doc.tipo_comissao else "" -}}
+	{{- (frappe.db.get_value("Gestor Committee Type", doc.tipo_comissao, "nome_tipo") or doc.tipo_comissao) if doc.tipo_comissao else "" -}}
 {%- endmacro -%}
 
 {%- macro commission_category(doc) -%}
-	{%- set category = frappe.db.get_value("Tipo de Comissao", doc.tipo_comissao, "categoria_comissao") if doc.tipo_comissao else None -%}
-	{{- (frappe.db.get_value("Categoria de Comissao", category, "nome_categoria") or category) if category else "" -}}
+	{%- set category = frappe.db.get_value("Gestor Committee Type", doc.tipo_comissao, "categoria_comissao") if doc.tipo_comissao else None -%}
+	{{- (frappe.db.get_value("Gestor Committee Category", category, "nome_categoria") or category) if category else "" -}}
 {%- endmacro -%}
 
 {#- Meeting time (HH:mm); empty when the field has no time (00:00) or is not filled in. -#}
@@ -27,7 +27,7 @@
 {%- endmacro -%}
 
 {%- macro mandate_period(doc) -%}
-	{%- set m = frappe.db.get_value("Mandato de Comissao", doc.mandato_comissao, ["data_inicio_mandato", "data_encerramento_mandato"], as_dict=True) if doc.mandato_comissao else None -%}
+	{%- set m = frappe.db.get_value("Gestor Committee Term", doc.mandato_comissao, ["data_inicio_mandato", "data_encerramento_mandato"], as_dict=True) if doc.mandato_comissao else None -%}
 	{%- if m and m.data_inicio_mandato -%}{{ date(m.data_inicio_mandato) }} a {{ date(m.data_encerramento_mandato) }}{%- endif -%}
 {%- endmacro -%}
 

@@ -30,6 +30,18 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
 
 ## Unreleased
 
+- Committee and Unit Documentation DocTypes renamed to English with the `Gestor` prefix (Phase 2 wave 2, patch
+  `s04_rename_committee_and_unit_document_doctypes` in `[pre_model_sync]`; see
+  `docs/adr-007-phase-2-committee-and-unit-document-doctypes.md`, status proposed): `Categoria de Comissao` ->
+  `Gestor Committee Category`, `Tipo de Comissao` -> `Gestor Committee Type`, `Comissao Regimento Alteracao` ->
+  `Gestor Committee Bylaw Change Item`, `Mandato de Comissao` -> `Gestor Committee Term`, `Documentacao da Unidade` ->
+  `Gestor Unit Document`, `Tipo de Documento da Unidade` -> `Gestor Unit Document Type`, `Configuracoes Documentos da
+  Unidade` (Single) -> `Gestor Unit Document Settings`, `Destinatarios Vencimento Documento` -> `Gestor Unit Document
+  Expiry Recipient Item`. The patch also moves the Single's `tabSingles` rows, child `parent` and references by
+  document name, and never rewrites Workspace block labels. Fixtures (Number Cards, Notifications), the wave 3 Link
+  fields, reports, print macros, scheduler and workspace constants follow the new names; pt-BR labels come from
+  `translations/`. The Module Def `Documentacao da Unidade` keeps its name.
+
 - Fix: `Gestor Daily Medical Attendance` and `Gestor Daily Risk Classification` are submittable but had no
   `amended_from` field, so Amend failed. Both now carry the standard `amended_from` field (additive; findings of the
   Phase 2 wave 1 L5, 2026-12-03).

@@ -19,7 +19,7 @@
 			"fieldname": "mandato_comissao",
 			"fieldtype": "Link",
 			"label": "Mandato de comissão",
-			"options": "Mandato de Comissao",
+			"options": "Gestor Committee Term",
 			"reqd": 1,
 			"unique": 1,
 			"in_list_view": 1,
@@ -38,7 +38,7 @@
 			"fieldname": "tipo_comissao",
 			"fieldtype": "Link",
 			"label": "Tipo de comissão",
-			"options": "Tipo de Comissao",
+			"options": "Gestor Committee Type",
 			"fetch_from": "mandato_comissao.tipo_comissao",
 			"read_only": 1,
 			"in_list_view": 1
@@ -88,7 +88,7 @@
 			"link_fieldname": "membros_comissao"
 		}
 	],
-	"modified": "2026-09-28 00:00:00.000000",
+	"modified": "2026-12-03 12:00:00.000000",
 	"modified_by": "Administrator",
 	"module": "Comissoes",
 	"name": "Membros de Comissao",
