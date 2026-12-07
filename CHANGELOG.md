@@ -37,6 +37,8 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
   only re-imported when its JSON `modified` is newer. The `Number Card` entry is gone from `hooks.py` `fixtures`. New
   patch `s05_convert_unit_document_number_cards_to_standard` (`[post_model_sync]`, idempotent) imports the JSON of
   each card still missing or non-standard (finding of the Phase 2 wave 2 L5, 2026-12-04).
+- Docs: [ADR-007](docs/adr-007-phase-2-committee-and-unit-document-doctypes.md) (Phase 2 wave 2) is accepted:
+  L5 approved by the owner on 2026-12-07.
 - Committee and Unit Documentation DocTypes renamed to English with the `Gestor` prefix (Phase 2 wave 2, patch
   `s04_rename_committee_and_unit_document_doctypes` in `[pre_model_sync]`; see
   `docs/adr-007-phase-2-committee-and-unit-document-doctypes.md`, status proposed): `Categoria de Comissao` ->
