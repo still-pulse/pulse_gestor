@@ -91,8 +91,4 @@ fixtures = [
 			]
 		],
 	},
-	{
-		"dt": "Number Card",
-		"filters": [["module", "=", "Documentacao da Unidade"]],
-	},
 ]

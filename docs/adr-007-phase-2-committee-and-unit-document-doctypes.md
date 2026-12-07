@@ -1,6 +1,6 @@
 # ADR-007 — Phase 2, wave 2: Comissoes and Documentacao da Unidade DocTypes renamed to the `Gestor` prefix
 
-- Status: proposed (merge needs L5 on staging, by humans).
+- Status: accepted (L5 approved by the owner on 2026-12-07, run on a fresh production copy (backup of 2026-12-03); ADR accepted by the owner on 2026-12-07)
 - Date: 2026-12-03
 - Map approved by the owner on 2026-12-03.
 

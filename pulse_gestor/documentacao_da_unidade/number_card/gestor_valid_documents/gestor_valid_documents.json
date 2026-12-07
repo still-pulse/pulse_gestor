@@ -1,0 +1,21 @@
+{
+	"color": "#28a745",
+	"creation": "2026-12-07 11:30:00.000000",
+	"docstatus": 0,
+	"doctype": "Number Card",
+	"document_type": "Gestor Unit Document",
+	"dynamic_filters_json": "[]",
+	"filters_json": "[[\"Gestor Unit Document\",\"status\",\"=\",\"Válido\"]]",
+	"function": "Count",
+	"idx": 0,
+	"is_public": 1,
+	"is_standard": 1,
+	"label": "Gestor Valid Documents",
+	"modified": "2026-12-07 11:30:00.000000",
+	"modified_by": "Administrator",
+	"module": "Documentacao da Unidade",
+	"name": "Gestor Valid Documents",
+	"owner": "Administrator",
+	"show_percentage_stats": 0,
+	"type": "Document Type"
+}

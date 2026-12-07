@@ -153,8 +153,8 @@ order of the protocol in force. Check **Submit after import** to include the ent
 ## Development
 
 Counts from `git ls-files`: 23 DocTypes (14 standalone, 1 of them Single, and 9 child tables), 5 Script Reports, 6 print
-formats, 6 Committee Number Cards (`comissoes/number_card`) and 3 Documentation ones (`fixtures/number_card.json`),
-2 daily jobs, 10 patches and 97 tests in 21 files.
+formats, 6 Committee Number Cards (`comissoes/number_card`) and 3 Documentation ones
+(`documentacao_da_unidade/number_card`), 2 daily jobs, 11 patches and 106 tests in 22 files.
 
 ```text
 pulse_gestor/

@@ -29,7 +29,7 @@ apply). Naming: `Gestor Committee Meeting` uses `RC-.YYYY.-.#####` and `Gestor C
 
 ### Patch `pulse_gestor.patches.s06_rename_committee_meeting_and_member_doctypes` (`[pre_model_sync]`)
 
-`s05` is taken by the open PR #22 (standard Number Cards), so this patch is `s06`. Registered after `s04`. Same
+`s05` is taken by PR #22 (standard Number Cards, `[post_model_sync]`), so this patch is `s06`. Registered after `s04`. Same
 mechanics as `s04`: exact check (`SELECT 1 FROM tabDocType WHERE BINARY name = BINARY %s`, parameterized), rename when
 only the old name exists, skip when only the new one exists, stop when both exist; developer mode off inside the patch.
 All "both exist" checks (the five DocTypes and the Sign Template record) run before the first rename.
