@@ -30,6 +30,8 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
 
 ## Unreleased
 
+- Docs: [ADR-007](docs/adr-007-phase-2-committee-and-unit-document-doctypes.md) (Phase 2 wave 2) is accepted:
+  L5 approved by the owner on 2026-12-07.
 - Committee and Unit Documentation DocTypes renamed to English with the `Gestor` prefix (Phase 2 wave 2, patch
   `s04_rename_committee_and_unit_document_doctypes` in `[pre_model_sync]`; see
   `docs/adr-007-phase-2-committee-and-unit-document-doctypes.md`, status proposed): `Categoria de Comissao` ->
