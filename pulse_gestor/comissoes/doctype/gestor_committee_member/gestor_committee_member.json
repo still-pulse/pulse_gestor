@@ -78,20 +78,20 @@
 			"fieldname": "membros",
 			"fieldtype": "Table",
 			"label": "Membros",
-			"options": "Comissao Membro",
+			"options": "Gestor Committee Member Item",
 			"reqd": 1
 		}
 	],
 	"links": [
 		{
-			"link_doctype": "Reuniao de Comissao",
+			"link_doctype": "Gestor Committee Meeting",
 			"link_fieldname": "membros_comissao"
 		}
 	],
-	"modified": "2026-12-03 12:00:00.000000",
+	"modified": "2026-12-07 12:00:00.000000",
 	"modified_by": "Administrator",
 	"module": "Comissoes",
-	"name": "Membros de Comissao",
+	"name": "Gestor Committee Member",
 	"owner": "Administrator",
 	"sort_field": "modified",
 	"sort_order": "DESC",

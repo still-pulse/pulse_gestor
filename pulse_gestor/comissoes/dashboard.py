@@ -9,7 +9,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, cint, date_diff, flt, get_datetime, getdate, now_datetime, nowdate
 
-MEETING = "Reuniao de Comissao"
+MEETING = "Gestor Committee Meeting"
 COMMITTEE_TERM = "Gestor Committee Term"
 ACTIVE_STATUSES = ("Vigente", "Prorrogado")
 TERM_EXPIRY_WARNING_DAYS = 60
@@ -128,7 +128,7 @@ def card_average_attendance(filters: str | dict | None = None):
 	total = presentes = 0
 	if rows:
 		status = frappe.get_all(
-			"Comissao Reuniao Participante",
+			"Gestor Committee Meeting Attendee Item",
 			filters={"parenttype": MEETING, "parent": ["in", rows]},
 			pluck="status_presenca",
 		)

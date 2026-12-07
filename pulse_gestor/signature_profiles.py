@@ -1,7 +1,10 @@
 """Optional integration with the `assinatura_eletronica` and `integracoes_customizadas` apps.
 
-- Comissao Membro as signatory (name, phone and e-mail from the registry row).
-- Signature profile of the Reuniao de Comissao minutes: the present participants sign.
+- Gestor Committee Member Item as signatory (name, phone and e-mail from the registry row).
+- Signature profile of the Gestor Committee Meeting minutes: the present participants sign.
+
+Phase 2 wave 3 (ADR-008) renamed `Comissao Membro` to `Gestor Committee Member Item`; until the site has migrated the
+member DocType is resolved at runtime (`member_item_doctype`), as the `hooks.py` keys are registered under both names.
 - Custodian responsibility term: on the Asset (initial custody, signed by `custodian`) and on the Asset Movement
   (signed by each `to_employee`; the Receipt created by ERPNext when submitting the Asset is left out to avoid duplicates).
 - Idempotent seeding of the Signature Templates and the WhatsApp convocation Template (after_migrate).
@@ -15,9 +18,13 @@ from frappe import _
 from frappe.utils import cstr, format_datetime, strip_html
 
 from pulse_gestor.signature_names import clear_cache as clear_signature_names_cache
-from pulse_gestor.signature_names import sign_template_doctype
+from pulse_gestor.signature_names import sign_template_doctype, signature_doctype
 
-MEETING = "Reuniao de Comissao"
+MEETING = "Gestor Committee Meeting"
+MEMBER_ITEM = "Gestor Committee Member Item"
+OLD_MEMBER_ITEM = (
+	"Comissao Membro"  # before Phase 2 wave 3 (ADR-008); remove with the hooks.py deprecated keys
+)
 ASSET = "Asset"
 ASSET_MOVEMENT = "Asset Movement"
 CONTROL_NUMBER_FIELD = "custom_número_de_controle_bhcl"
@@ -35,8 +42,13 @@ def get_committee_name(doc):
 	return frappe.db.get_value("Gestor Committee Type", doc.tipo_comissao, "nome_tipo") or doc.tipo_comissao
 
 
+def member_item_doctype():
+	"""`Gestor Committee Member Item`, or `Comissao Membro` on a site that has not migrated yet."""
+	return signature_doctype(MEMBER_ITEM, OLD_MEMBER_ITEM) or MEMBER_ITEM
+
+
 def member_recipient(name):
-	row = frappe.db.get_value("Comissao Membro", name, ["nome", "telefone", "email"], as_dict=True)
+	row = frappe.db.get_value(member_item_doctype(), name, ["nome", "telefone", "email"], as_dict=True)
 	if not row:
 		return None
 	# WhatsApp applies to everyone (engine default); without a phone the engine skips the channel. The formal
@@ -67,7 +79,7 @@ if PerfilAssinatura:
 
 		def signatarios(self, doc):
 			return [
-				Signatario("Comissao Membro", p.membro_origem, p.funcao or "Membro", 1)
+				Signatario(member_item_doctype(), p.membro_origem, p.funcao or "Membro", 1)
 				for p in self._present_participants(doc)
 			]
 

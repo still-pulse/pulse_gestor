@@ -52,7 +52,7 @@ Current version: **1.0.2** (`pulse_gestor/__init__.py` and `hooks.py`). History 
   Phase 2 wave 2 (patch `s04_rename_committee_and_unit_document_doctypes`,
   [ADR-007](docs/adr-007-phase-2-committee-and-unit-document-doctypes.md)), together with the four Unit Documentation
   DocTypes; users see the pt-BR names from `translations/`.
-- **Membros de Comissao** per term and **Reuniao de Comissao** with agenda, participants and attendance, resolutions
+- **Gestor Committee Member** (Membros de Comissão) per term and **Gestor Committee Meeting** (Reunião de Comissão) with agenda, participants and attendance, resolutions
   and referrals; the participant list can be copied from the members.
 - **Convocation** through the meeting's *Convocar membros* button, by WhatsApp, e-mail or both, according to each
   participant's preferred channel. Requires the `integracoes_customizadas` app (see *Requirements*).

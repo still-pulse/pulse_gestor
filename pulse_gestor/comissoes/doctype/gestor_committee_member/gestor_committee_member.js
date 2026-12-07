@@ -17,7 +17,7 @@ function mask_phone(value) {
 	return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
 }
 
-frappe.ui.form.on("Comissao Membro", {
+frappe.ui.form.on("Gestor Committee Member Item", {
 	form_render(frm, cdt, cdn) {
 		const field = frm.fields_dict.membros.grid.get_row(cdn)?.grid_form?.fields_dict?.telefone;
 		if (!field || !field.$input) {

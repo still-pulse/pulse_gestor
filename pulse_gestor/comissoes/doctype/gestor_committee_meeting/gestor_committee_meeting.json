@@ -26,7 +26,7 @@
 			"fieldname": "membros_comissao",
 			"fieldtype": "Link",
 			"label": "Comissão (Membros)",
-			"options": "Membros de Comissao",
+			"options": "Gestor Committee Member",
 			"reqd": 1,
 			"in_list_view": 1,
 			"in_standard_filter": 1
@@ -88,7 +88,7 @@
 			"fieldname": "pauta",
 			"fieldtype": "Table",
 			"label": "Pauta",
-			"options": "Comissao Pauta Item"
+			"options": "Gestor Committee Meeting Agenda Item"
 		},
 		{
 			"fieldname": "section_break_participantes",
@@ -99,7 +99,7 @@
 			"fieldname": "participantes",
 			"fieldtype": "Table",
 			"label": "Participantes",
-			"options": "Comissao Reuniao Participante"
+			"options": "Gestor Committee Meeting Attendee Item"
 		},
 		{
 			"fieldname": "tab_break_deliberacoes",
@@ -118,10 +118,10 @@
 		}
 	],
 	"links": [],
-	"modified": "2026-12-03 12:00:00.000000",
+	"modified": "2026-12-07 12:00:00.000000",
 	"modified_by": "Administrator",
 	"module": "Comissoes",
-	"name": "Reuniao de Comissao",
+	"name": "Gestor Committee Meeting",
 	"owner": "Administrator",
 	"sort_field": "data_reuniao",
 	"sort_order": "DESC",

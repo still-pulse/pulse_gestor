@@ -1,4 +1,4 @@
-frappe.ui.form.on("Reuniao de Comissao", {
+frappe.ui.form.on("Gestor Committee Meeting", {
 	refresh(frm) {
 		if (frm.doc.membros_comissao) {
 			frm.add_custom_button(__("Buscar Participantes"), () => load_participants(frm, true));
@@ -36,7 +36,7 @@ async function load_participants(frm, force) {
 		}
 	}
 	const response = await frappe.call({
-		method: "pulse_gestor.comissoes.doctype.reuniao_de_comissao.reuniao_de_comissao.fetch_members",
+		method: "pulse_gestor.comissoes.doctype.gestor_committee_meeting.gestor_committee_meeting.fetch_members",
 		args: { members_doc: frm.doc.membros_comissao },
 	});
 	const members = response.message || [];
@@ -72,7 +72,7 @@ function send_convocation(frm) {
 		],
 		(values) => {
 			frappe.call({
-				method: "pulse_gestor.comissoes.doctype.reuniao_de_comissao.reuniao_de_comissao.send_convocation",
+				method: "pulse_gestor.comissoes.doctype.gestor_committee_meeting.gestor_committee_meeting.send_convocation",
 				args: { name: frm.doc.name, channel: values.channel || null },
 				freeze: true,
 				freeze_message: __("Enviando convocações..."),
