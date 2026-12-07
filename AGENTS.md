@@ -18,9 +18,13 @@ and [`clm/docs/fixtures-and-migrations.md`](https://github.com/still-pulse/clm/b
 - Renames of persisted names (DocTypes, fieldnames, roles, record names, Custom Fields) are Phase 2 work and need
   their own patch. The ten Indicadores DocTypes carry the `Gestor` names since wave 1
   ([ADR-006](docs/adr-006-phase-2-indicator-doctypes.md)); the four committee registry DocTypes and the four Unit
-  Documentation DocTypes since wave 2 ([ADR-007](docs/adr-007-phase-2-committee-and-unit-document-doctypes.md)). The
-  committee meeting/member DocTypes (wave 3), the Module Defs, the fieldnames and the Custom Fields on `Asset`/`Location`
-  are still in Portuguese.
+  Documentation DocTypes since wave 2 ([ADR-007](docs/adr-007-phase-2-committee-and-unit-document-doctypes.md)); the
+  five committee meeting/member DocTypes since wave 3
+  ([ADR-008](docs/adr-008-phase-2-committee-meeting-and-member-doctypes.md)). The Module Defs, the fieldnames and the
+  Custom Fields on `Asset`/`Location` are still in Portuguese.
+- The `assinatura_eletronica_perfis`/`assinatura_eletronica_destinatarios` hooks keep the pre-wave-3 keys
+  (`Reuniao de Comissao`, `Comissao Membro`) as deprecated aliases until every site has run `s06`; the old module path
+  `comissoes/doctype/reuniao_de_comissao/reuniao_de_comissao.py` re-exports the whitelisted endpoints (ADR-008).
 
 ## App memory
 
