@@ -30,6 +30,13 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
 
 ## Unreleased
 
+- Fix: the Unit Documentation Number Cards (`Gestor Total Documents`, `Gestor Valid Documents`, `Gestor Expired
+  Documents`) are now standard module cards in `documentacao_da_unidade/number_card/` (`is_standard=1`, module
+  `Documentacao da Unidade`) instead of `fixtures/number_card.json`. The fixture sync deleted and re-inserted them on
+  every migrate, losing their creation/owner and any user edit (label, color, filters, `is_public`); a standard card is
+  only re-imported when its JSON `modified` is newer. The `Number Card` entry is gone from `hooks.py` `fixtures`. New
+  patch `s05_convert_unit_document_number_cards_to_standard` (`[post_model_sync]`, idempotent) imports the JSON of
+  each card still missing or non-standard (finding of the Phase 2 wave 2 L5, 2026-12-04).
 - Docs: [ADR-007](docs/adr-007-phase-2-committee-and-unit-document-doctypes.md) (Phase 2 wave 2) is accepted:
   L5 approved by the owner on 2026-12-07.
 - Committee and Unit Documentation DocTypes renamed to English with the `Gestor` prefix (Phase 2 wave 2, patch
