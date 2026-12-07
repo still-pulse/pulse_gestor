@@ -149,7 +149,7 @@
 			"type": "Link",
 			"label": "Membros de Comissão",
 			"link_type": "DocType",
-			"link_to": "Membros de Comissao",
+			"link_to": "Gestor Committee Member",
 			"link_count": 0,
 			"hidden": 0,
 			"onboard": 1
@@ -158,7 +158,7 @@
 			"type": "Link",
 			"label": "Reuniões de Comissão",
 			"link_type": "DocType",
-			"link_to": "Reuniao de Comissao",
+			"link_to": "Gestor Committee Meeting",
 			"link_count": 0,
 			"hidden": 0,
 			"onboard": 1

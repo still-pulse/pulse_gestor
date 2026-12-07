@@ -84,10 +84,10 @@
 		}
 	],
 	"links": [],
-	"modified": "2026-09-28 00:00:00.000000",
+	"modified": "2026-12-07 12:00:00.000000",
 	"modified_by": "Administrator",
 	"module": "Comissoes",
-	"name": "Comissao Reuniao Participante",
+	"name": "Gestor Committee Meeting Attendee Item",
 	"owner": "Administrator",
 	"sort_field": "modified",
 	"sort_order": "DESC",

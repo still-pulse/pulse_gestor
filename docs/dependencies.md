@@ -16,7 +16,7 @@ Map of the strong and weak dependencies of `pulse_gestor`. Strong dependencies a
 | App | Where | Guard | Behavior without the app |
 | --- | --- | --- | --- |
 | `assinatura_eletronica` | `signature_profiles.py` | `try: import ... except ImportError` | The signature profiles are not defined and no Signature Template is seeded. The profile base class API (Portuguese names such as `conteudo`, `signatarios`) belongs to that app and is not renamed here. The template DocType name (`Sign Template` or the old `Modelo de Assinatura`) is resolved at runtime by `signature_names.py`. |
-| `integracoes_customizadas` | `comissoes/doctype/reuniao_de_comissao/reuniao_de_comissao.py` (`send_convocation`) | `"integracoes_customizadas" in frappe.get_installed_apps()` plus DocType existence check, import inside the function | *Convocar membros* answers with an error message. |
+| `integracoes_customizadas` | `comissoes/doctype/gestor_committee_meeting/gestor_committee_meeting.py` (`send_convocation`) | `"integracoes_customizadas" in frappe.get_installed_apps()` plus DocType existence check, import inside the function | *Convocar membros* answers with an error message. |
 | `integracoes_customizadas` | `phone.py` (`normalize_phone`) | `except ImportError` in `_is_valid_number` | Falls back to a digit-count check (10 or 11 digits). |
 
 ## Cross-app data coupling

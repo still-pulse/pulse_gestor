@@ -8,7 +8,7 @@ import inspect
 from frappe.tests.utils import FrappeTestCase
 
 from pulse_gestor.comissoes import dashboard
-from pulse_gestor.comissoes.doctype.reuniao_de_comissao import reuniao_de_comissao
+from pulse_gestor.comissoes.doctype.gestor_committee_meeting import gestor_committee_meeting
 from pulse_gestor.indicadores.doctype.gestor_daily_medical_attendance import gestor_daily_medical_attendance
 from pulse_gestor.indicadores.doctype.gestor_daily_risk_classification import gestor_daily_risk_classification
 
@@ -18,8 +18,8 @@ METHODS = (
 	dashboard.card_committees_without_meeting,
 	dashboard.card_average_attendance,
 	dashboard.upcoming_meetings,
-	reuniao_de_comissao.fetch_members,
-	reuniao_de_comissao.send_convocation,
+	gestor_committee_meeting.fetch_members,
+	gestor_committee_meeting.send_convocation,
 	gestor_daily_medical_attendance.fetch_validity_and_specialties,
 	gestor_daily_risk_classification.fetch_protocol_and_levels,
 )

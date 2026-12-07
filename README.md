@@ -52,8 +52,11 @@ Current version: **1.0.2** (`pulse_gestor/__init__.py` and `hooks.py`). History 
   Phase 2 wave 2 (patch `s04_rename_committee_and_unit_document_doctypes`,
   [ADR-007](docs/adr-007-phase-2-committee-and-unit-document-doctypes.md)), together with the four Unit Documentation
   DocTypes; users see the pt-BR names from `translations/`.
-- **Membros de Comissao** per term and **Reuniao de Comissao** with agenda, participants and attendance, resolutions
-  and referrals; the participant list can be copied from the members.
+- **Gestor Committee Member** (*Membros de Comissão*, rows in *Gestor Committee Member Item*) per term and
+  **Gestor Committee Meeting** (*Reunião de Comissão*) with agenda (*Gestor Committee Meeting Agenda Item*),
+  participants and attendance (*Gestor Committee Meeting Attendee Item*), resolutions and referrals; the participant
+  list can be copied from the members. English names since Phase 2 wave 3 (patch
+  `s06_rename_committee_meeting_and_member_doctypes`, [ADR-008](docs/adr-008-phase-2-committee-meeting-and-member-doctypes.md)).
 - **Convocation** through the meeting's *Convocar membros* button, by WhatsApp, e-mail or both, according to each
   participant's preferred channel. Requires the `integracoes_customizadas` app (see *Requirements*).
 - **Signable minutes**: with the `assinatura_eletronica` app, the present participants sign the minutes through the
@@ -199,6 +202,8 @@ Semgrep, on PRs only), `.pre-commit-config.yaml`, `.eslintrc` and `commitlint.co
   grouping per run).
 - [docs/adr-003-lint-and-ci-standardization.md](docs/adr-003-lint-and-ci-standardization.md): lint and CI decisions.
 - [docs/adr-004-language-and-naming-standardization.md](docs/adr-004-language-and-naming-standardization.md): language and naming standard (Phase 1) and what is left for Phase 2.
+- [docs/adr-008-phase-2-committee-meeting-and-member-doctypes.md](docs/adr-008-phase-2-committee-meeting-and-member-doctypes.md):
+  Phase 2 wave 3, committee meeting and member DocTypes renamed to the `Gestor` prefix.
 
 ## License
 

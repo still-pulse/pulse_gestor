@@ -28,7 +28,7 @@ def criar_reuniao(nome, empresa, dia, pautas=(), presentes=0, ausentes=0):
 	"""Grava a reunião e as linhas filhas direto na tabela (o relatório só lê os campos gravados)."""
 	reuniao = frappe.get_doc(
 		{
-			"doctype": "Reuniao de Comissao",
+			"doctype": "Gestor Committee Meeting",
 			"name": nome,
 			"empresa": empresa,
 			"data_convocacao": f"2031-05-{dia:02d}",
@@ -37,12 +37,20 @@ def criar_reuniao(nome, empresa, dia, pautas=(), presentes=0, ausentes=0):
 	)
 	reuniao.set_user_and_timestamp()
 	reuniao.db_insert()
-	filhas = [("Comissao Pauta Item", "pauta", {"assunto": assunto}) for assunto in pautas]
+	filhas = [("Gestor Committee Meeting Agenda Item", "pauta", {"assunto": assunto}) for assunto in pautas]
 	filhas += [
-		("Comissao Reuniao Participante", "participantes", {"nome": "P", "status_presenca": "Presente"})
+		(
+			"Gestor Committee Meeting Attendee Item",
+			"participantes",
+			{"nome": "P", "status_presenca": "Presente"},
+		)
 	] * presentes
 	filhas += [
-		("Comissao Reuniao Participante", "participantes", {"nome": "A", "status_presenca": "Ausente"})
+		(
+			"Gestor Committee Meeting Attendee Item",
+			"participantes",
+			{"nome": "A", "status_presenca": "Ausente"},
+		)
 	] * ausentes
 	for idx, (doctype, campo, valores) in enumerate(filhas, start=1):
 		filha = frappe.get_doc(
@@ -50,7 +58,7 @@ def criar_reuniao(nome, empresa, dia, pautas=(), presentes=0, ausentes=0):
 				"doctype": doctype,
 				"name": frappe.generate_hash(length=10),
 				"parent": nome,
-				"parenttype": "Reuniao de Comissao",
+				"parenttype": "Gestor Committee Meeting",
 				"parentfield": campo,
 				"idx": idx,
 				**valores,

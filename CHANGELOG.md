@@ -30,6 +30,17 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
 
 ## Unreleased
 
+- Committee meeting and member DocTypes renamed to English with the `Gestor` prefix (Phase 2 wave 3, patch
+  `s06_rename_committee_meeting_and_member_doctypes` in `[pre_model_sync]`; see
+  `docs/adr-008-phase-2-committee-meeting-and-member-doctypes.md`, status proposed): `Reuniao de Comissao` ->
+  `Gestor Committee Meeting`, `Comissao Pauta Item` -> `Gestor Committee Meeting Agenda Item`, `Comissao Reuniao
+  Participante` -> `Gestor Committee Meeting Attendee Item`, `Membros de Comissao` -> `Gestor Committee Member`,
+  `Comissao Membro` -> `Gestor Committee Member Item`. The patch also renames the meeting `Sign Template` record (named
+  by `documento`), moves child `parenttype`, user/list view settings, global search and deleted documents, rewrites
+  exact JSON values and clears the `assinatura_eletronica` registry cache. The e-signature hooks keep the old keys as
+  deprecated aliases until every site has migrated; the old module path of `fetch_members`/`send_convocation` stays as
+  an alias. Print formats, the `Gestor Committee Activities` report, the dashboard, Number Cards, workspace links and
+  the signature seed follow the new names; pt-BR labels come from `translations/`.
 - Fix: the Unit Documentation Number Cards (`Gestor Total Documents`, `Gestor Valid Documents`, `Gestor Expired
   Documents`) are now standard module cards in `documentacao_da_unidade/number_card/` (`is_standard=1`, module
   `Documentacao da Unidade`) instead of `fixtures/number_card.json`. The fixture sync deleted and re-inserted them on

@@ -31,7 +31,7 @@ def new_doc(doctype, **kwargs):
 
 
 def meeting(**kwargs):
-	return new_doc("Reuniao de Comissao", **kwargs)
+	return new_doc("Gestor Committee Meeting", **kwargs)
 
 
 def render(print_format, doc):
@@ -86,7 +86,7 @@ class TestComissoesPrintFormats(FrappeTestCase):
 				self.assertIsNone(re.search(r"font-family|@page|#[0-9a-fA-F]{3,6}\b", html))
 
 	def test_meeting_declares_the_minutes_as_default_format(self):
-		self.assertEqual(frappe.get_meta("Reuniao de Comissao").default_print_format, FORMATS[0])
+		self.assertEqual(frappe.get_meta("Gestor Committee Meeting").default_print_format, FORMATS[0])
 
 	def test_blank_meeting_renders_without_missing_values(self):
 		for name in FORMATS:

@@ -2,8 +2,8 @@
 # For license information, please see license.txt
 
 """Phase 2 wave 2 (ADR-007): the `Gestor` Comissoes and Documentacao da Unidade DocTypes exist, the old names are gone,
-the patch is a no-op on re-run, the Single keeps its values and child rows, and the wave 3 DocTypes link to the new
-names."""
+the patch is a no-op on re-run, the Single keeps its values and child rows, and the wave 3 DocTypes (renamed by s06,
+ADR-008) link to the new names."""
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
@@ -78,11 +78,11 @@ class TestRenameCommitteeAndUnitDocumentDoctypes(FrappeTestCase):
 			("Gestor Committee Term", "tipo_comissao"): "Gestor Committee Type",
 			("Gestor Unit Document", "tipo_documento"): "Gestor Unit Document Type",
 			(SETTINGS, "destinatarios_vencimento"): RECIPIENT,
-			# wave 3 DocTypes keep their names but link to the renamed ones
-			("Reuniao de Comissao", "tipo_comissao"): "Gestor Committee Type",
-			("Reuniao de Comissao", "mandato_comissao"): "Gestor Committee Term",
-			("Membros de Comissao", "tipo_comissao"): "Gestor Committee Type",
-			("Membros de Comissao", "mandato_comissao"): "Gestor Committee Term",
+			# wave 3 DocTypes (renamed by s06, ADR-008) link to the renamed ones
+			("Gestor Committee Meeting", "tipo_comissao"): "Gestor Committee Type",
+			("Gestor Committee Meeting", "mandato_comissao"): "Gestor Committee Term",
+			("Gestor Committee Member", "tipo_comissao"): "Gestor Committee Type",
+			("Gestor Committee Member", "mandato_comissao"): "Gestor Committee Term",
 		}
 		for (doctype, fieldname), options in expected.items():
 			self.assertEqual(

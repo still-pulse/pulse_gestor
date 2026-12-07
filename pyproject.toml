@@ -19,7 +19,7 @@ dependencies = [
 	# "clm" # repositório próprio (still-pulse/clm); os formatos de impressão estendem clm_base.html.
 	# Apps opcionais, importados só com guarda (try/ImportError ou get_installed_apps) e NÃO declarados em
 	# required_apps de propósito: assinatura_eletronica (assinatura.py) e integracoes_customizadas (telefone.py e
-	# reuniao_de_comissao.py). Ver docs/adr-003-padronizacao-de-lint-e-ci.md.
+	# gestor_committee_meeting.py). Ver docs/adr-003-padronizacao-de-lint-e-ci.md.
 ]
 
 [build-system]

@@ -31,13 +31,22 @@ add_to_apps_screen = [
 	}
 ]
 
-# E-signature (app assinatura_eletronica, OPTIONAL; the profile API names are defined by that app)
+# E-signature (app assinatura_eletronica, OPTIONAL; the profile API names are defined by that app).
+# assinatura_eletronica looks both hooks up by DocType name (`perfil._perfis_em_codigo`, `destinatarios.resolver`).
+# Phase 2 wave 3 (ADR-008) renamed `Reuniao de Comissao` and `Comissao Membro`: the old keys stay registered, pointing
+# to the same handlers, so signatures keep resolving between the deploy of this code and the `migrate` that renames the
+# DocTypes (and `Sign Signer Item.tipo_parte`). Remove the old keys once every site has run
+# `s06_rename_committee_meeting_and_member_doctypes`.
 assinatura_eletronica_perfis = {
-	"Reuniao de Comissao": "pulse_gestor.signature_profiles.CommitteeMeetingProfile",
+	"Gestor Committee Meeting": "pulse_gestor.signature_profiles.CommitteeMeetingProfile",
+	"Reuniao de Comissao": "pulse_gestor.signature_profiles.CommitteeMeetingProfile",  # deprecated, ADR-008
 	"Asset": "pulse_gestor.signature_profiles.AssetTermProfile",
 	"Asset Movement": "pulse_gestor.signature_profiles.AssetMovementTermProfile",
 }
-assinatura_eletronica_destinatarios = {"Comissao Membro": "pulse_gestor.signature_profiles.member_recipient"}
+assinatura_eletronica_destinatarios = {
+	"Gestor Committee Member Item": "pulse_gestor.signature_profiles.member_recipient",
+	"Comissao Membro": "pulse_gestor.signature_profiles.member_recipient",  # deprecated, ADR-008
+}
 
 scheduler_events = {
 	"daily": [

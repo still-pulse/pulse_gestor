@@ -25,17 +25,17 @@ MEETINGS_SQL = """
 		tipo.nome_tipo AS comissao, mandato.data_inicio_mandato,
 		mandato.status_mandato,
 		pauta.assunto AS assunto,
-		(SELECT COUNT(*) FROM `tabComissao Reuniao Participante` p
-			WHERE p.parent = reuniao.name AND p.parenttype = 'Reuniao de Comissao'
+		(SELECT COUNT(*) FROM `tabGestor Committee Meeting Attendee Item` p
+			WHERE p.parent = reuniao.name AND p.parenttype = 'Gestor Committee Meeting'
 			AND p.status_presenca = 'Presente') AS presentes,
-		(SELECT COUNT(*) FROM `tabComissao Reuniao Participante` p
-			WHERE p.parent = reuniao.name AND p.parenttype = 'Reuniao de Comissao') AS convocados
-	FROM `tabReuniao de Comissao` reuniao
+		(SELECT COUNT(*) FROM `tabGestor Committee Meeting Attendee Item` p
+			WHERE p.parent = reuniao.name AND p.parenttype = 'Gestor Committee Meeting') AS convocados
+	FROM `tabGestor Committee Meeting` reuniao
 	LEFT JOIN `tabGestor Committee Type` tipo ON tipo.name = reuniao.tipo_comissao
 	LEFT JOIN `tabGestor Committee Category` categoria ON categoria.name = tipo.categoria_comissao
 	LEFT JOIN `tabGestor Committee Term` mandato ON mandato.name = reuniao.mandato_comissao
-	LEFT JOIN `tabComissao Pauta Item` pauta
-		ON pauta.parent = reuniao.name AND pauta.parenttype = 'Reuniao de Comissao'
+	LEFT JOIN `tabGestor Committee Meeting Agenda Item` pauta
+		ON pauta.parent = reuniao.name AND pauta.parenttype = 'Gestor Committee Meeting'
 		AND %(incluir_pauta)s = 1
 	WHERE DATE(reuniao.data_reuniao) BETWEEN %(data_inicio)s AND %(data_fim)s
 		AND (%(empresa)s IS NULL OR reuniao.empresa = %(empresa)s)
@@ -92,7 +92,7 @@ def get_columns(include_agenda):
 			"label": _("Reunião"),
 			"fieldname": "reuniao",
 			"fieldtype": "Link",
-			"options": "Reuniao de Comissao",
+			"options": "Gestor Committee Meeting",
 			"width": 130,
 		},
 		{
