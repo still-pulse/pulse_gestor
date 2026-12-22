@@ -30,6 +30,9 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
 
 ## Unreleased
 
+- Fix: patch `s06_rename_committee_meeting_and_member_doctypes` runs `assinatura_eletronica.patches.s01_rename_sign_doctypes`
+  first (idempotent). On a production copy `pulse_gestor` migrates before `assinatura_eletronica`, so renaming the
+  `Modelo de Assinatura` record failed with an ImportError on its child DocType (found by the ADR-005 + wave 3 L5).
 - Committee meeting and member DocTypes renamed to English with the `Gestor` prefix (Phase 2 wave 3, patch
   `s06_rename_committee_meeting_and_member_doctypes` in `[pre_model_sync]`; see
   `docs/adr-008-phase-2-committee-meeting-and-member-doctypes.md`, status proposed): `Reuniao de Comissao` ->

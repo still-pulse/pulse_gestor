@@ -26,6 +26,13 @@ covers `Sign Process.reference_doctype`, `Sign Dispatch.reference_doctype`, `Sig
 - free text (Server Script, Client Script, Notification, query Report): not rewritten, only listed in the output;
 - the registry cache of `assinatura_eletronica` (`perfil.limpar_cache_do_registro`), when that app is installed.
 
+Order of apps: `[pre_model_sync]` patches run in the site's `installed_apps` order, and on production
+`pulse_gestor` comes before `assinatura_eletronica`. The Sign Template rename below loads the template and its child
+rows with the controllers of `assinatura_eletronica`, which already use the Phase 2 names, so the old DocTypes must be
+renamed first. The patch therefore runs `assinatura_eletronica.patches.s01_rename_sign_doctypes` itself (idempotent,
+a no-op once the DocTypes carry the new names) before anything else; Frappe then runs it again, harmlessly, when it
+reaches that app.
+
 None of the five DocTypes is submittable, none is a Single and none has a Password field. Fieldnames and the naming
 (`RC-.YYYY.-.#####`, `field:mandato_comissao`) are kept: the series name does not contain the DocType name, so its
 `tabSeries` counter keeps working.
@@ -91,6 +98,7 @@ FREE_TEXT = (
 
 
 def execute():
+	_rename_signature_doctypes_first()
 	clear_signature_names_cache()
 	template_doctype = sign_template_doctype()
 	for old, new in RENAMES:
@@ -121,6 +129,17 @@ def execute():
 	_report_free_text()
 	frappe.clear_cache()
 	_clear_signature_registry()
+
+
+def _rename_signature_doctypes_first():
+	"""Apply the `assinatura_eletronica` Phase 2 rename before touching its Sign Template (see the module docstring)."""
+	if "assinatura_eletronica" not in frappe.get_installed_apps():
+		return
+	try:
+		from assinatura_eletronica.patches.s01_rename_sign_doctypes import execute as rename_sign_doctypes
+	except ImportError:
+		return
+	rename_sign_doctypes()
 
 
 def _exists_exactly(name):

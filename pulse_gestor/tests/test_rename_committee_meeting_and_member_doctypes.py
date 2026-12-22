@@ -32,6 +32,29 @@ class TestRenameCommitteeMeetingAndMemberDoctypes(FrappeTestCase):
 			self.assertFalse(patch._exists_exactly(old), old)
 			self.assertFalse(frappe.db.sql("select 1 from `__UserSettings` where `doctype` = %s", old))
 
+	def test_signature_doctypes_are_renamed_before_the_sign_template(self):
+		"""On production pulse_gestor's patch runs before assinatura_eletronica's s01: it must run that rename first."""
+		calls = []
+		original = patch.frappe.rename_doc
+		patch.frappe.rename_doc = lambda *args, **kwargs: calls.append(args[:3])
+		try:
+			patch._rename_signature_doctypes_first()
+		finally:
+			patch.frappe.rename_doc = original
+		# Already renamed on this site: the call is a no-op (no rename_doc), and it must not raise.
+		self.assertEqual(calls, [])
+
+	def test_execute_starts_with_the_signature_rename(self):
+		order = []
+		originals = (patch._rename_signature_doctypes_first, patch.sign_template_doctype)
+		patch._rename_signature_doctypes_first = lambda: order.append("assinatura s01")
+		patch.sign_template_doctype = lambda: order.append("template doctype") or None
+		try:
+			patch.execute()
+		finally:
+			patch._rename_signature_doctypes_first, patch.sign_template_doctype = originals
+		self.assertEqual(order[:2], ["assinatura s01", "template doctype"])
+
 	def test_both_names_present_stops_the_patch(self):
 		old, new = patch.RENAMES[0]
 		original = patch._exists_exactly
