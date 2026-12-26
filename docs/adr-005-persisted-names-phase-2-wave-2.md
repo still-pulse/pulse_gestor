@@ -1,6 +1,6 @@
 # ADR-005 — Phase 2, wave 2: names of Reports, Print Formats and Number Cards
 
-Status: proposed (merge needs L5).
+Status: accepted (L5 approved by the owner on 2026-12-26; run of 2026-12-22 on a fresh production copy, develop 5e5256c).
 
 ## Decision
 

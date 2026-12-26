@@ -1,6 +1,6 @@
 # ADR-008 — Phase 2, wave 3: committee meeting and member DocTypes renamed to the `Gestor` prefix
 
-- Status: proposed (merge needs L5 on staging, by humans).
+- Status: accepted (L5 approved by the owner on 2026-12-26; run of 2026-12-22 on a fresh production copy, develop 5e5256c).
 - Date: 2026-12-07
 - Map approved by the owner on 2026-12-07.
 
