@@ -1,6 +1,6 @@
 # ADR-005 — Phase 2, wave 2: names of Reports, Print Formats and Number Cards
 
-Status: proposed (merge needs L5).
+Status: accepted (L5 approved by the owner on 2026-12-26; run of 2026-12-22 on a fresh production copy, develop 5e5256c).
 
 ## Decision
 
@@ -48,5 +48,7 @@ Notification templates and bookmarks of a site are not rewritten by `rename_doc`
 - [x] L3 all 20 objects: old name gone, new name present; Has Role of each Report preserved (4 each); default Print Formats of
   `Asset` and `Asset Movement` point to the new names.
 - [x] L4 second migrate identical; restore of the baseline backup identical to "before".
-- [ ] L5 staging: **not executed**. The production Workspace links to these Reports/cards (`setup/gestor_links.json`) were not
-  present on the baseline site, so their migration was not observed.
+- [x] L5: run on 2026-12-22 on a local copy of production (dump of 2026-12-17), approved by the owner on 2026-12-26. The 20
+  objects were renamed, the 9 Number Card values and the 6 PDFs are unchanged, and the `Gestor` Workspace links point to the
+  new names. Accepted caveats: links and reports tested by API, not in the web UI; `Gestor Visits by Period` not validated
+  with data. Both are checked in production after the deploy.

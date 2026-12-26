@@ -1,6 +1,6 @@
 # ADR-008 — Phase 2, wave 3: committee meeting and member DocTypes renamed to the `Gestor` prefix
 
-- Status: proposed (merge needs L5 on staging, by humans).
+- Status: accepted (L5 approved by the owner on 2026-12-26; run of 2026-12-22 on a fresh production copy, develop 5e5256c).
 - Date: 2026-12-07
 - Map approved by the owner on 2026-12-07.
 
@@ -110,8 +110,10 @@ Evidence in the PR (2026-12-07, `dev.localhost`, a local production copy, Frappe
   was imported as the site user (`zcat | bench mariadb`) and the five tables created after it were dropped (base
   table set equal to the dump: 1056; 24 sequences). Snapshot identical to "before" (0 differing sections, 203 old-name
   cells as before). `migrate` after the restore: identical to the first `migrate` (0 differing sections).
-- [ ] L5: **pending** (human staging). Before it, search the production site for Server Scripts, Client Scripts,
-  Notifications and query Reports that cite the old names (the patch prints them) and run the SQL list of the PR.
+- [x] L5: run on 2026-12-22 on a local copy of production (dump of 2026-12-17), approved by the owner on 2026-12-26. Row
+  counts and the `RC-` series are unchanged, the Sign Template was renamed without a duplicate and no old table is left. It
+  found a patch order defect, fixed in #24. Accepted caveat: links tested by API, not in the web UI; checked in production
+  after the deploy.
 
 ## Rollback
 
