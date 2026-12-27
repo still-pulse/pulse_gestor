@@ -62,13 +62,15 @@
 		("Fatura de compra", doc.purchase_invoice, 25),
 		("Recebimento de compra", doc.purchase_receipt, 25),
 	]) }}
+	{#- ERPNext v16 renamed gross_purchase_amount to net_purchase_amount -#}
+	{%- set purchase_amount = doc.get("net_purchase_amount") or doc.get("gross_purchase_amount") or 0 %}
 	<table class="clm-table">
 		<thead><tr><th class="num">Valor de aquisição</th><th class="num">Custos adicionais</th><th class="num">Custo total</th><th class="num">Valor contábil</th></tr></thead>
 		<tbody><tr>
-			<td class="num">{{ money(doc.gross_purchase_amount or 0) }}</td>
+			<td class="num">{{ money(purchase_amount) }}</td>
 			<td class="num">{{ money(doc.additional_asset_cost or 0) }}</td>
-			<td class="num">{{ money(doc.total_asset_cost or doc.gross_purchase_amount or 0) }}</td>
-			<td class="num">{{ money(doc.value_after_depreciation if doc.calculate_depreciation else (doc.total_asset_cost or doc.gross_purchase_amount or 0)) }}</td>
+			<td class="num">{{ money(doc.total_asset_cost or purchase_amount) }}</td>
+			<td class="num">{{ money(doc.value_after_depreciation if doc.calculate_depreciation else (doc.total_asset_cost or purchase_amount)) }}</td>
 		</tr></tbody>
 	</table>
 	{%- if doc.calculate_depreciation %}

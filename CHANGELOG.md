@@ -30,6 +30,9 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
 
 ## Unreleased
 
+- Frappe v16 compatibility, still running on v15: the asset reports and the asset sheet read the purchase amount from
+  `net_purchase_amount` when the installed ERPNext has it (v16 renamed `gross_purchase_amount`), and the committees
+  dashboard no longer writes `max(...)` as text in the query, which v16 refuses. The numbers are the same.
 - CI: the Server job installs `busca_cnpj` (`develop`) before `clm`, which lists it in `required_apps`; without it
   `install-app` failed with "No module named 'busca_cnpj'" and no test ran.
 - Docs: ADR-005 (Reports, Print Formats, Number Cards) and ADR-008 (committee meeting and member DocTypes) marked

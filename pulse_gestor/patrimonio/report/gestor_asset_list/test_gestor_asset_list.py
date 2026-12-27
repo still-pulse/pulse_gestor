@@ -7,6 +7,7 @@ from pulse_gestor.patrimonio.report.gestor_assets_by_location.gestor_assets_by_l
 )
 from pulse_gestor.patrimonio.report.utils import (
 	ASSETS_SQL,
+	ASSETS_SQL_V16,
 	CONDITION_FIELD,
 	CONTROL_NUMBER_FIELD,
 	MUNICIPAL_ASSET_NUMBER_FIELD,
@@ -25,6 +26,12 @@ def create_location(name, company):
 	return location.insert(ignore_permissions=True)
 
 
+def purchase_amount_field():
+	"""ERPNext v16 renamed the field."""
+	fields = ("net_purchase_amount", "gross_purchase_amount")
+	return next(field for field in fields if frappe.get_meta("Asset").has_field(field))
+
+
 def create_asset(name, company, location, **fields):
 	"""Write a submitted Asset straight to the table, without ERPNext's accounting chain (not under test)."""
 	asset = frappe.get_doc(
@@ -36,7 +43,7 @@ def create_asset(name, company, location, **fields):
 			"location": location,
 			"status": "Submitted",
 			"docstatus": 1,
-			"gross_purchase_amount": 100,
+			purchase_amount_field(): 100,
 			**fields,
 		}
 	)
@@ -117,3 +124,7 @@ class TestStaticAssetQuery(FrappeTestCase):
 		for name in (CONTROL_NUMBER_FIELD, MUNICIPAL_ASSET_NUMBER_FIELD, USAGE_FIELD, CONDITION_FIELD):
 			self.assertIn(f"`{name}`", ASSETS_SQL)
 		self.assertNotIn("{", ASSETS_SQL)
+
+	def test_purchase_amount_comes_from_the_field_of_the_installed_erpnext(self):
+		self.assertEqual({r.valor_aquisicao for r in fetch_assets({"empresa": COMPANY_A})}, {100})
+		self.assertNotIn("gross_purchase_amount", ASSETS_SQL_V16)
