@@ -41,12 +41,19 @@ def _last_meeting_by_type() -> dict[str, object]:
 	rows = frappe.get_list(
 		MEETING,
 		filters={"data_reuniao": ["<=", now_datetime()]},
-		fields=["tipo_comissao", "data_reuniao"],
-		order_by="data_reuniao asc",
+		fields=["tipo_comissao", _max_field("data_reuniao", "ultima")],
+		group_by="tipo_comissao",
+		order_by=None,
 		limit_page_length=0,
 	)
-	# The last row of each type wins; `max(...)` written as text is refused by Frappe v16.
-	return {row.tipo_comissao: row.data_reuniao for row in rows if row.tipo_comissao}
+	return {row.tipo_comissao: row.ultima for row in rows if row.tipo_comissao}
+
+
+def _max_field(fieldname: str, alias: str) -> str | dict[str, str]:
+	"""`MAX` for `get_list` fields: Frappe v16 refuses it as text and v15 does not know the dict form."""
+	if cint(frappe.__version__.split(".")[0]) >= 16:
+		return {"MAX": fieldname, "as": alias}
+	return f"max({fieldname}) as {alias}"
 
 
 def _committees_without_meeting() -> list[dict]:

@@ -4,6 +4,7 @@ import re
 from unittest.mock import patch
 
 import frappe
+from clm.clm.services.money import format_money
 from clm.clm.services.pdf_engine import PDF_ENGINE_MODULES, generate_pdf
 from frappe.tests.utils import FrappeTestCase
 from frappe.www.printview import get_rendered_template
@@ -159,8 +160,8 @@ class TestComissoesPrintFormats(FrappeTestCase):
 		html = visible_text(
 			render(ASSET_FORMATS[0], new_doc("Asset", asset_name="Monitor", **{amount: 1234.56}))
 		)
-		# purchase amount, total cost and book value; the separators follow the number format of the site
-		self.assertEqual(len(re.findall(r"1[.,]234[.,]56", html)), 3)
+		# purchase amount, total cost and book value, in the number format of the site
+		self.assertEqual(html.count(format_money(1234.56)), 3)
 
 	def test_blank_custody_terms_render_without_missing_values(self):
 		for name, doctype in zip(TERM_FORMATS, ("Asset", "Asset Movement"), strict=True):
