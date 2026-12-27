@@ -28,6 +28,11 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
     in `after_migrate` (`setup/install.py`).
 - There are no `rc/*` tags in this repository.
 
+## Unreleased — WhatsApp template under its new name
+
+- The committee convocation (seed and sending) accepts the `integracoes_customizadas` template DocType as
+  `Integ WhatsApp Template` or, before its wave 6 rename, `Modelo WhatsApp`.
+
 ## Unreleased
 
 - Frappe v16 compatibility, still running on v15: the asset reports and the asset sheet read the purchase amount from

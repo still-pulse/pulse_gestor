@@ -5,6 +5,7 @@ from frappe.utils import now_datetime
 
 from pulse_gestor.phone import validate_and_format_rows
 from pulse_gestor.signature_profiles import get_committee_name
+from pulse_gestor.whatsapp_names import whatsapp_template_doctype
 
 CONVOCATION_TEMPLATE = "Convocação de Reunião de Comissão"
 
@@ -29,9 +30,7 @@ def send_convocation(name: str, channel: str | None = None):
 	if channel and channel not in ("WhatsApp", "E-mail", "Ambos"):
 		frappe.throw(_("Canal inválido."))
 	# Weak dependency (not in required_apps): guard before importing; see docs/dependencies.md.
-	if "integracoes_customizadas" not in frappe.get_installed_apps() or not frappe.db.exists(
-		"DocType", "Modelo WhatsApp"
-	):
+	if "integracoes_customizadas" not in frappe.get_installed_apps() or not whatsapp_template_doctype():
 		frappe.throw(_("O app integracoes_customizadas é necessário para enviar convocações."))
 	from integracoes_customizadas.whatsapp.modelos import enviar_modelo
 
