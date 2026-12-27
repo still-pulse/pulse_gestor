@@ -36,6 +36,10 @@ ASSETS_SQL = """
 	ORDER BY ativo.company, ativo.location, ativo.asset_name, ativo.name
 """
 
+# ERPNext v16 renamed `gross_purchase_amount` to `net_purchase_amount`. After an upgrade the old column stays in the
+# table and is no longer filled, so the DocType decides, not the database.
+ASSETS_SQL_V16 = ASSETS_SQL.replace("gross_purchase_amount", "net_purchase_amount")
+
 
 def fetch_assets(filters):
 	"""Non-cancelled assets filtered by company, location (including sublocations) and status."""
@@ -64,7 +68,8 @@ def fetch_assets(filters):
 			)
 		params.update(lft=location.lft, rgt=location.rgt)
 
-	assets = frappe.db.sql(ASSETS_SQL, params, as_dict=True)
+	query = ASSETS_SQL_V16 if frappe.get_meta("Asset").has_field("net_purchase_amount") else ASSETS_SQL
+	assets = frappe.db.sql(query, params, as_dict=True)
 	for row in assets:
 		row.custodiante = row.nome_custodiante or row.custodiante
 	return assets

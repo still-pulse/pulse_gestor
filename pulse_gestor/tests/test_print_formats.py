@@ -150,6 +150,18 @@ class TestComissoesPrintFormats(FrappeTestCase):
 		self.assertIn('data-ref="Controle BHCL nº BH-42"', html)
 		self.assertIn("ID: TEST-001", html)
 
+	def test_asset_sheet_shows_the_purchase_amount(self):
+		amount = next(
+			field
+			for field in ("net_purchase_amount", "gross_purchase_amount")  # renamed in ERPNext v16
+			if frappe.get_meta("Asset").has_field(field)
+		)
+		html = visible_text(
+			render(ASSET_FORMATS[0], new_doc("Asset", asset_name="Monitor", **{amount: 1234.56}))
+		)
+		# purchase amount, total cost and book value; the separators follow the number format of the site
+		self.assertEqual(len(re.findall(r"1[.,]234[.,]56", html)), 3)
+
 	def test_blank_custody_terms_render_without_missing_values(self):
 		for name, doctype in zip(TERM_FORMATS, ("Asset", "Asset Movement"), strict=True):
 			with self.subTest(print_format=name):
