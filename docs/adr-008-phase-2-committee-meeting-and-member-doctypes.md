@@ -8,7 +8,7 @@
 
 [ADR-006](adr-006-phase-2-indicator-doctypes.md) (wave 1) and
 [ADR-007](adr-007-phase-2-committee-and-unit-document-doctypes.md) (wave 2) renamed eighteen DocTypes. The standard
-(`clm/docs/naming-conventions.md`, "Domain prefixes" and "Renaming persisted names") gives this app the `Gestor` prefix:
+([naming-conventions.md](https://github.com/still-pulse/pulse_platform/blob/develop/docs/standards/naming-conventions.md), "Domain prefixes" and "Renaming persisted names") gives this app the `Gestor` prefix:
 DocTypes are English, ASCII, singular Title Case, and child tables end in `Item`. This is the last wave of the app's
 DocTypes. Unlike the earlier waves, two of these names are API keys of another app: `assinatura_eletronica` finds the
 signature profile and the signer resolver by DocType name, and stores the DocType name in its own records.
@@ -76,7 +76,7 @@ wave 3 names as they were; no legacy patch imports these modules or reads these 
 Compatibility PRs already merged on `develop`: `integracoes_customizadas` (`tests/test_template_sandbox.py` uses
 whichever meeting DocType exists), `assinatura_eletronica` (README) and `clm` (`docs/print-formats.md`). No other
 repository of the set nor `pulse_point` cites the five names or their module paths (grep of `develop`, 2026-12-07).
-`clm/docs/standardization/LEDGER.md` lists wave 3 as "map to be approved"; update it after the merge.
+`LEDGER.md` of the standardization (now in `pulse_platform`) lists wave 3 as "map to be approved"; update it after the merge.
 
 ## Verification ladder
 
