@@ -99,6 +99,12 @@ jobs:
           python-version: '3.12'
           cache: pip
 
+      - name: Get the private apps
+        run: bash ci/ci.sh private-sources
+        env:
+          # Only this step gets the token: the next ones run code of many packages.
+          CLM_REPO_TOKEN: ${{ secrets.CLM_REPO_TOKEN }}
+
       - name: Install bench
         run: |
           pip install frappe-bench
@@ -109,8 +115,8 @@ jobs:
         run: |
           bench get-app erpnext --branch version-15
           bench get-app hrms --branch version-15
-          # clm é um repositório privado e está em required_apps: precisa do segredo CLM_REPO_TOKEN
-          bench get-app clm "https://x-access-token:${{ secrets.CLM_REPO_TOKEN }}@github.com/still-pulse/clm.git"
+          # clm é um repositório privado e está em required_apps: foi baixado no passo "Get the private apps"
+          bench get-app clm "$HOME/ci-sources/clm" --branch develop
           bench get-app pulse_gestor "$GITHUB_WORKSPACE"
 
       - name: Run pip-audit on the bench environment
