@@ -42,7 +42,7 @@ cmd="$1"; app="$2"; shift 2
 case "$app" in
   clm) deps="payments erpnext clm";;
   rh_brasil) deps="payments erpnext hrms clm assinatura_eletronica rh_brasil";;
-  pulse_gestor) deps="erpnext clm pulse_gestor";;
+  pulse_gestor) deps="erpnext busca_cnpj clm pulse_gestor";;
   busca_cnpj) deps="erpnext busca_cnpj";;
   integracoes_customizadas) deps="erpnext hrms busca_cnpj clm rh_brasil integracoes_customizadas";;
   pulse_finance) deps="erpnext pulse_finance";;   # sem ci.yml: deduzido do required_apps
