@@ -10,8 +10,8 @@ The 10 Frappe apps of the set (`bhcl_site`, `rh_brasil`, `busca_cnpj`, `integrac
 `assinatura_eletronica`, `clm`, `pdf_ocr`, `pulse_gestor`, `pulse_finance`, `pulse_process`) are being unified and
 migrated from Frappe v15 to v16. Until now each app followed its own convention: documentation, comments and
 identifiers in Portuguese, mixed ownership metadata (publisher, license and copyright citing a client brand) and
-heterogeneous `required_apps`. The target standard is `clm/docs/naming-conventions.md` and
-`clm/docs/fixtures-and-migrations.md` (in the `clm` repository). This ADR records what Phase 1 changed in
+heterogeneous `required_apps`. The target standard is [naming-conventions.md](https://github.com/still-pulse/pulse_platform/blob/develop/docs/standards/naming-conventions.md) and
+[fixtures-and-migrations.md](https://github.com/still-pulse/pulse_platform/blob/develop/docs/standards/fixtures-and-migrations.md). This ADR records what Phase 1 changed in
 `pulse_gestor` and what was deliberately left for Phase 2. Phase 1 is limited to names and language; it changes no
 behavior, no persisted data and no user-facing text.
 

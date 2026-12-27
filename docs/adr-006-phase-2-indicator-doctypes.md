@@ -8,7 +8,7 @@
 
 [ADR-004](adr-004-language-and-naming-standardization.md) left the persisted names for Phase 2 and
 [ADR-005](adr-005-persisted-names-phase-2-wave-2.md) renamed the Reports, Print Formats and Number Cards. The standard
-(`clm/docs/naming-conventions.md`, "Domain prefixes" and "Renaming persisted names") gives this app the `Gestor` prefix:
+([naming-conventions.md](https://github.com/still-pulse/pulse_platform/blob/develop/docs/standards/naming-conventions.md), "Domain prefixes" and "Renaming persisted names") gives this app the `Gestor` prefix:
 DocTypes are English, ASCII, singular Title Case, and child tables end in `Item`. The pt-BR names stay as Desk labels
 through `translations/pt-BR.csv` (same words as before, with their accents).
 

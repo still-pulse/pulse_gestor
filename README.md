@@ -1,5 +1,9 @@
 # Pulse Gestor (`pulse_gestor`)
 
+> **Developers and agents:** before any change, read
+> [pulse_platform/docs/START-HERE.md](https://github.com/still-pulse/pulse_platform/blob/develop/docs/START-HERE.md)
+> (private repository). See [AGENTS.md](AGENTS.md).
+
 Frappe/ERPNext app for unit management, with four areas: **Unit Documentation** (Documentação da Unidade),
 **Indicators** (triage and medical visits), **Committees** (Comissões) and **Assets** (Patrimônio: asset printouts and
 reports). In all of them, the *unit* is ERPNext's `Company` DocType. Registries and reports live in the **Gestor**

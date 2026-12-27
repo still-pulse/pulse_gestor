@@ -1,22 +1,32 @@
 # Project memory of pulse_gestor
 
+## Before any change: read pulse_platform
+
+**In every session, before changing anything in this repository (code, documentation, CI, patches), read
+[pulse_platform/docs/START-HERE.md](https://github.com/still-pulse/pulse_platform/blob/develop/docs/START-HERE.md)
+and what it lists.** The private repository `still-pulse/pulse_platform` is the only home of the state, schedule,
+decisions, plans, name maps and common conventions of all apps.
+
+- Read it from the remote `develop`, never from `main`, an old clone or a copy:
+  `gh api -H "Accept: application/vnd.github.raw" "repos/still-pulse/pulse_platform/contents/docs/START-HERE.md?ref=develop"`
+- **No access? Stop and tell the owner.** Do not continue from memory or from this repository alone.
+- Record state, plans and decisions there, not here. This repository keeps only how the app works, its ADRs, its product
+  specifications and its changelog.
+
+## Versions, tags and language
+
+Common rules, the same for every app: [repository-workflow.md](https://github.com/still-pulse/pulse_platform/blob/develop/docs/standards/repository-workflow.md).
+
 ## Language and naming
 
-Source of truth: [`clm/docs/naming-conventions.md`](https://github.com/still-pulse/clm/blob/main/docs/naming-conventions.md)
-and [`clm/docs/fixtures-and-migrations.md`](https://github.com/still-pulse/clm/blob/main/docs/fixtures-and-migrations.md).
+Common rules: [naming-conventions.md](https://github.com/still-pulse/pulse_platform/blob/develop/docs/standards/naming-conventions.md) and [fixtures-and-migrations.md](https://github.com/still-pulse/pulse_platform/blob/develop/docs/standards/fixtures-and-migrations.md). Specific to this app:
 
-- Identifiers (functions, modules, variables, files), comments, docstrings, documentation and commit messages are
-  written in **English** (snake_case; classes PascalCase). User-facing labels and messages stay pt-BR and are
-  translated through `translations/`.
-- New DocTypes carry the app prefix (`Gestor `, the domain prefix of `clm/docs/naming-conventions.md`), with the folder
+- New DocTypes carry the app prefix (`Gestor `), with the folder
   in snake_case. Roles created by the app are prefixed with the app name (`Pulse Gestor Manager`, `Pulse Gestor
   Viewer`); renaming the roles is out of scope of Phase 2 so far.
-- Reports, Print Formats and Workspaces have **ASCII-only** names (accents only in `label`).
 - Custom Fields on `Employee`/`Designation` (and other core DocTypes) are `custom_pulse_gestor_<meaning>`.
-- New patches are named `sNN_<action_in_snake_case>` in `pulse_gestor/patches/` (next free number), idempotent,
-  registered in `patches.txt`; existing patches are never renamed or edited.
-- Renames of persisted names (DocTypes, fieldnames, roles, record names, Custom Fields) are Phase 2 work and need
-  their own patch. The ten Indicadores DocTypes carry the `Gestor` names since wave 1
+- Patches live in `pulse_gestor/patches/`; those written before the `sNN_` convention use the `vX_Y_Z_` prefix.
+- The ten Indicadores DocTypes carry the `Gestor` names since wave 1
   ([ADR-006](docs/adr-006-phase-2-indicator-doctypes.md)); the four committee registry DocTypes and the four Unit
   Documentation DocTypes since wave 2 ([ADR-007](docs/adr-007-phase-2-committee-and-unit-document-doctypes.md)); the
   five committee meeting/member DocTypes since wave 3
@@ -61,7 +71,7 @@ and [`clm/docs/fixtures-and-migrations.md`](https://github.com/still-pulse/clm/b
   seeded in `TEMPLATES`. The `Receipt` created by ERPNext when submitting the Asset is refused on movement: the initial
   custody is signed on the Asset itself. The Sheets (Fichas) remain the standard format; the Terms are the receipt format.
 
-## Dependencies, version and documentation
+## Dependencies
 
 - `required_apps = ["frappe/frappe@version-15", "frappe/erpnext@version-15", "still-pulse/clm@develop"]`. The Committees and
   Assets formats extend `clm_base.html`; the `Comissoes` and `Patrimonio` modules must remain in `PDF_ENGINE_MODULES`
@@ -69,14 +79,6 @@ and [`clm/docs/fixtures-and-migrations.md`](https://github.com/still-pulse/clm/b
 - **Undeclared (weak) dependencies**: `assinatura_eletronica` (optional; `signature_profiles.py` imports inside `try`) and
   `integracoes_customizadas` (`phone.py` and the committee meeting import inside functions, guarded by
   `get_installed_apps()`). Full map: [docs/dependencies.md](docs/dependencies.md).
-- `__version__` in `pulse_gestor/__init__.py` must match the tag (currently 1.0.2; no git tag exists in this checkout).
-  Patches written before the `sNN_` convention use the `vX_Y_Z_` prefix and do not follow the app version.
-- **A `feature/*` branch uses the `main` major + 1** (in force since 2026-11-01). Minor and patch run normally inside
-  it: with `main` at `vX.Y.Z`, the feature starts at `v(X+1).0.0` and continues `v(X+1).0.1`, `v(X+1).1.0`... while on
-  the branch. If `main` bumps its major, the feature bumps with it. Check the `main` version
-  (`git show main:pulse_gestor/__init__.py`) and `git tag` before tagging, and never reuse an existing number.
-- A request limited to README/CHANGELOG that says "do not commit" prevails over any commit and tag rule. Dependencies
-  between apps and documentation progress: `../../CLAUDE.md`.
 
 ## Lint and pre-commit
 

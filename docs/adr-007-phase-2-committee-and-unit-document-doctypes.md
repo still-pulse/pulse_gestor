@@ -7,7 +7,7 @@
 ## Context
 
 [ADR-006](adr-006-phase-2-indicator-doctypes.md) renamed the ten Indicadores DocTypes (wave 1, L5 approved). The
-standard (`clm/docs/naming-conventions.md`, "Domain prefixes" and "Renaming persisted names") gives this app the
+standard ([naming-conventions.md](https://github.com/still-pulse/pulse_platform/blob/develop/docs/standards/naming-conventions.md), "Domain prefixes" and "Renaming persisted names") gives this app the
 `Gestor` prefix: DocTypes are English, ASCII, singular Title Case, and child tables end in `Item`. The pt-BR names stay
 as Desk labels through `translations/pt-BR.csv`.
 
@@ -92,7 +92,7 @@ Legacy patches are not edited:
 No repository of the set (`develop` of assinatura_eletronica, bhcl_site, bhcl_theme, busca_cnpj, clm,
 integracoes_customizadas, pdf_ocr, pulse_finance, pulse_process, rh_brasil; `pulse_point` local checkout) nor
 `pulse_mobile` (HEAD) cites the eight names or their module paths (grep, 2026-12-03). Only
-`clm/docs/standardization/LEDGER.md` lists the wave as "map to be approved"; update it after the merge.
+`LEDGER.md` of the standardization (now in `pulse_platform`) lists the wave as "map to be approved"; update it after the merge.
 `pulse_platform` (dev-data seeders) is not checked out on this bench and was not searched.
 
 ## Verification ladder
