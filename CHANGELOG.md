@@ -30,6 +30,8 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
 
 ## Unreleased
 
+- CI: the Server job installs `busca_cnpj` (`develop`) before `clm`, which lists it in `required_apps`; without it
+  `install-app` failed with "No module named 'busca_cnpj'" and no test ran.
 - Docs: ADR-005 (Reports, Print Formats, Number Cards) and ADR-008 (committee meeting and member DocTypes) marked
   accepted after the owner approved their L5 on 2026-12-26 (run of 2026-12-22 on a fresh production copy).
 - Fix: patch `s06_rename_committee_meeting_and_member_doctypes` runs `assinatura_eletronica.patches.s01_rename_sign_doctypes`
