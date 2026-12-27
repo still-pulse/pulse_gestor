@@ -3,10 +3,10 @@
 
 """Name of an ``integracoes_customizadas`` WhatsApp DocType on this site, before or after that app's rename.
 
-``integracoes_customizadas`` is optional (a weak, guarded dependency) and renames its WhatsApp DocTypes in Phase 2
-(owner-approved map, 2026-12-27; e.g. ``Modelo WhatsApp`` -> ``Integ WhatsApp Template``). The apps may be deployed in
-any order, so until every site has migrated the code here resolves the name at runtime instead of hard-coding either
-one. The fieldnames of those DocTypes do not change. Nothing is imported from ``integracoes_customizadas``.
+``integracoes_customizadas`` is optional (a weak, guarded dependency) and renames its WhatsApp DocTypes
+(``Modelo WhatsApp`` -> ``Integ WhatsApp Template``). The apps may be deployed in any order, so the code here resolves
+the name at runtime instead of hard-coding either one. The fieldnames of those DocTypes do not change. Nothing is
+imported from ``integracoes_customizadas``.
 """
 
 from __future__ import annotations

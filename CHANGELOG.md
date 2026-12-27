@@ -30,7 +30,7 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
 
 ## Unreleased
 
-- Compatibility with the coming rename of the WhatsApp DocTypes of `integracoes_customizadas` (optional dependency):
+- Compatibility with the rename of the WhatsApp DocTypes of `integracoes_customizadas` (optional dependency):
   the convocation template seed (`signature_profiles.ensure_convocation_template`) and *Convocar membros*
   (`send_convocation`) resolve the WhatsApp Template DocType at runtime through the new `whatsapp_names.py`
   (`Integ WhatsApp Template` first, then `Modelo WhatsApp`), so the app works before and after that rename, in any
