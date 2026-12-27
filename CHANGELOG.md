@@ -30,6 +30,12 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
 
 ## Unreleased
 
+- Compatibility with the coming rename of the WhatsApp DocTypes of `integracoes_customizadas` (optional dependency):
+  the convocation template seed (`signature_profiles.ensure_convocation_template`) and *Convocar membros*
+  (`send_convocation`) resolve the WhatsApp Template DocType at runtime through the new `whatsapp_names.py`
+  (`Integ WhatsApp Template` first, then `Modelo WhatsApp`), so the app works before and after that rename, in any
+  deploy order. With the old name present nothing changes; without either name the seed is skipped and *Convocar
+  membros* answers with the same error as before.
 - Frappe v16 compatibility, still running on v15: the asset reports and the asset sheet read the purchase amount from
   `net_purchase_amount` when the installed ERPNext has it (v16 renamed `gross_purchase_amount`), and the committees
   dashboard no longer writes `max(...)` as text in the query, which v16 refuses. The numbers are the same.

@@ -123,9 +123,10 @@ Workspace is **not created by this app**: if it does not exist on the site, noth
     app inside `try`; without it, the profiles are not defined and nothing is seeded. The Signature Template DocType
     is resolved at runtime (`signature_names.py`: `Sign Template` after that app's Phase 2 rename, `Modelo de
     Assinatura` before it).
-  - `integracoes_customizadas`: WhatsApp/e-mail convocation (`Modelo WhatsApp`) and phone normalization. The imports
-    stay inside functions and are guarded by `get_installed_apps()`; without the app, *Convocar membros* answers with an
-    error.
+  - `integracoes_customizadas`: WhatsApp/e-mail convocation and phone normalization. The imports stay inside functions
+    and are guarded by `get_installed_apps()`; without the app, *Convocar membros* answers with an error. The WhatsApp
+    Template DocType is resolved at runtime (`whatsapp_names.py`: `Integ WhatsApp Template` after that app's Phase 2
+    rename, `Modelo WhatsApp` before it); both names are accepted during the transition.
 
 ## Installation
 

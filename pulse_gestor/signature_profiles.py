@@ -19,6 +19,8 @@ from frappe.utils import cstr, format_datetime, strip_html
 
 from pulse_gestor.signature_names import clear_cache as clear_signature_names_cache
 from pulse_gestor.signature_names import sign_template_doctype, signature_doctype
+from pulse_gestor.whatsapp_names import clear_cache as clear_whatsapp_names_cache
+from pulse_gestor.whatsapp_names import whatsapp_template_doctype
 
 MEETING = "Gestor Committee Meeting"
 MEMBER_ITEM = "Gestor Committee Member Item"
@@ -337,13 +339,13 @@ def ensure_signature_templates():
 
 
 def ensure_convocation_template():
-	if not frappe.db.exists("DocType", "Modelo WhatsApp") or frappe.db.exists(
-		"Modelo WhatsApp", CONVOCATION_TEMPLATE
-	):
+	clear_whatsapp_names_cache()
+	template_doctype = whatsapp_template_doctype()
+	if not template_doctype or frappe.db.exists(template_doctype, CONVOCATION_TEMPLATE):
 		return
 	frappe.get_doc(
 		{
-			"doctype": "Modelo WhatsApp",
+			"doctype": template_doctype,
 			"titulo": CONVOCATION_TEMPLATE,
 			"documento": MEETING,
 			"ativo": 1,
