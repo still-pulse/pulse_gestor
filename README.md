@@ -27,7 +27,7 @@ Current version: **1.0.2** (`pulse_gestor/__init__.py` and `hooks.py`). History 
   recipients per company (child table *Gestor Unit Document Expiry Recipient Item*). A
   "Pulse Gestor" card in the **ERPNext Settings** Workspace leads to them (`setup/settings_workspace.py`, applied in
   `after_migrate`; the Gestor Workspace is restricted, ERPNext Settings is not).
-- `Documento da Unidade a Vencer` and `Documento da Unidade Vencido` Notifications, and Number Cards (total, valid and
+- `Gestor Unit Document Expiring` and `Gestor Unit Document Expired` Notifications, and Number Cards (total, valid and
   expired) in the Workspace.
 
 ### Indicators

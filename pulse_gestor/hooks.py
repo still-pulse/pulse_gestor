@@ -60,19 +60,6 @@ fixtures = [
 		"dt": "Role",
 		"filters": [["name", "in", ["Pulse Gestor Manager", "Pulse Gestor Viewer"]]],
 	},
-	{
-		"dt": "Notification",
-		"filters": [
-			[
-				"name",
-				"in",
-				[
-					"Documento da Unidade a Vencer",
-					"Documento da Unidade Vencido",
-				],
-			]
-		],
-	},
 	# Asset Custom Fields created by hand in production, now versioned in fixtures/custom_field.json (definitions
 	# copied from the production site, without owner/creation/modified/idx). See tests/test_asset_custom_field_fixtures.py.
 	{

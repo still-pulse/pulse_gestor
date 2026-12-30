@@ -20,12 +20,13 @@ ROLES = (
 	{"role_name": "Pulse Gestor Viewer", "desk_access": 1},
 )
 
-EXPIRING_NOTIFICATION = "Documento da Unidade a Vencer"
+EXPIRING_NOTIFICATION = "Gestor Unit Document Expiring"
 DEFAULT_ALERT_DAYS = 30
 
 
 def after_install():
 	ensure_roles()
+	seed_unit_document_notifications()
 	ensure_classification_import_permissions()
 	ensure_settings()
 	ensure_pulse_gestor_workspace()
@@ -404,6 +405,14 @@ def ensure_settings():
 		"dias_alerta_vencimento",
 		DEFAULT_ALERT_DAYS,
 	)
+
+
+def seed_unit_document_notifications():
+	"""Seed defaults on install only; never overwrite a site's Notification configuration."""
+	path = Path(__file__).with_name("unit_document_notifications.json")
+	for values in json.loads(path.read_text(encoding="utf-8")):
+		if not frappe.db.exists("Notification", values["name"]):
+			frappe.get_doc(values).insert(ignore_permissions=True)
 
 
 def sync_alert_days():
