@@ -67,8 +67,8 @@ fixtures = [
 				"name",
 				"in",
 				[
-					"Documento da Unidade a Vencer",
-					"Documento da Unidade Vencido",
+					"Gestor Unit Document Expiring",
+					"Gestor Unit Document Expired",
 				],
 			]
 		],

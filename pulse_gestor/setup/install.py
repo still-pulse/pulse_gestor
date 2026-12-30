@@ -20,7 +20,7 @@ ROLES = (
 	{"role_name": "Pulse Gestor Viewer", "desk_access": 1},
 )
 
-EXPIRING_NOTIFICATION = "Documento da Unidade a Vencer"
+EXPIRING_NOTIFICATION = "Gestor Unit Document Expiring"
 DEFAULT_ALERT_DAYS = 30
 
 

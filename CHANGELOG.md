@@ -35,6 +35,8 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
 
 ## Unreleased
 
+- Rename the two unit document Notifications to English; an ordered patch preserves links and stops on a name collision.
+
 - Frappe v16 compatibility, still running on v15: the asset reports and the asset sheet read the purchase amount from
   `net_purchase_amount` when the installed ERPNext has it (v16 renamed `gross_purchase_amount`), and the committees
   dashboard no longer writes `max(...)` as text in the query, which v16 refuses. The numbers are the same.
