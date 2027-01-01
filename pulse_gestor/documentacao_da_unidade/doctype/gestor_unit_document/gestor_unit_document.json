@@ -131,7 +131,7 @@
 			"search_index": 1
 		},
 		{
-			"depends_on": "eval:doc.possui_validade",
+			"depends_on": "eval:doc.possui_validade && doc.data_fim",
 			"fieldname": "dias_para_vencimento",
 			"fieldtype": "Int",
 			"in_standard_filter": 1,
@@ -153,7 +153,7 @@
 	"index_web_pages_for_search": 0,
 	"links": [],
 	"max_attachments": 5,
-	"modified": "2026-12-03 12:00:00.000000",
+	"modified": "2027-01-01 12:00:00.000000",
 	"modified_by": "Administrator",
 	"module": "Documentacao da Unidade",
 	"name": "Gestor Unit Document",

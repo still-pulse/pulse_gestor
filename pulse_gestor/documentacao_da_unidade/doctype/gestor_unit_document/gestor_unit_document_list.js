@@ -3,6 +3,12 @@
 
 frappe.listview_settings["Gestor Unit Document"] = {
 	add_fields: ["status", "possui_validade", "data_fim", "company", "tipo_documento"],
+	formatters: {
+		// The column is never null: 0 on a document without expiry does not mean "expires today".
+		dias_para_vencimento(value, df, doc) {
+			return doc.possui_validade && doc.data_fim ? value : "";
+		},
+	},
 	get_indicator(doc) {
 		if (doc.status === "Vencido") {
 			return [__("Vencido"), "red", "status,=,Vencido"];
