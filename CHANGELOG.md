@@ -38,6 +38,7 @@ Reconstructed from `git tag` and `git log` (read-only) and checked against the a
 - Fix: the daily status job of unit documents no longer stops on a document without expiry or with an empty end
   date (it wrote an empty value into a column that is not null). One failing document is logged and no longer undoes
   the others. The form and the list no longer show days to expiry on a document without expiry date.
+  "Days to expiry" is no longer a standard filter; the end date filter stays.
 - Rename the two unit document Notifications to English with a collision-safe patch. Move their editable defaults
   from fixtures to install-only seed data so migration preserves site changes and does not recreate renamed rules.
 

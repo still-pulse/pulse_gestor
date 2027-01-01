@@ -134,7 +134,6 @@
 			"depends_on": "eval:doc.possui_validade && doc.data_fim",
 			"fieldname": "dias_para_vencimento",
 			"fieldtype": "Int",
-			"in_standard_filter": 1,
 			"label": "Dias para vencimento",
 			"no_copy": 1,
 			"read_only": 1
