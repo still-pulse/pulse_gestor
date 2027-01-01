@@ -25,7 +25,7 @@ def atualizar_status_documentos():
 	atualizados = 0
 	for doc in documentos:
 		novo_status = calcular_status(doc.possui_validade, doc.data_fim, hoje)
-		novos_dias = calcular_dias_para_vencimento(doc.possui_validade, doc.data_fim, hoje)
+		novos_dias = calcular_dias_para_vencimento(doc.possui_validade, doc.data_fim, hoje) or 0
 
 		valores = {}
 		if doc.status != novo_status:

@@ -28,6 +28,12 @@ git permite:
     `after_migrate` (`setup/install.py`).
 - Não há tags `rc/*` neste repositório.
 
+## v1.0.3 — Daily document status job · 2027-01-01
+
+- Fix: the daily status job of unit documents no longer stops on a document without expiry or with an empty end
+  date. It stores 0 days to expiry for it, as saving the document does, instead of an empty value in a column that is
+  not null.
+
 ## v1.0.2 — WhatsApp habilitado por padrão nas assinaturas · 2026-11-20
 
 - Acompanha o `assinatura_eletronica` v0.3.9: o membro de comissão deixa de informar `aceita_whatsapp` (o padrão do motor é

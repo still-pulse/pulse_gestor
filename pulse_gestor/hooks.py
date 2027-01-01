@@ -6,7 +6,7 @@ app_description = (
 )
 app_email = "dev@stillpulse.com.br"
 app_license = "mit"
-app_version = "1.0.2"
+app_version = "1.0.3"
 
 required_apps = ["frappe/frappe@version-15", "frappe/erpnext@version-15", "still-pulse/clm@main"]
 
