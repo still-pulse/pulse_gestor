@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, escape_html, get_url_to_form, nowdate, strip_html
+from frappe.utils import add_days, cint, escape_html, get_url_to_form, nowdate, strip_html
 
 from pulse_gestor.utils import calculate_days_to_expiry, calculate_status
 
@@ -24,23 +24,37 @@ def update_document_statuses():
 
 	updated_count = 0
 	for doc in documents:
-		new_status = calculate_status(doc.possui_validade, doc.data_fim, today)
-		new_days = calculate_days_to_expiry(doc.possui_validade, doc.data_fim, today)
-
-		values = {}
-		if doc.status != new_status:
-			values["status"] = new_status
-		if doc.dias_para_vencimento != new_days:
-			values["dias_para_vencimento"] = new_days
-
-		if not values:
-			continue
-
-		frappe.db.set_value(DOCTYPE, doc.name, values, update_modified=False)
-		updated_count += 1
+		frappe.db.savepoint("unit_document_status")
+		try:
+			updated_count += _update_status(doc, today)
+		except Exception:
+			# One bad document must not make the scheduler roll back all the others.
+			frappe.db.rollback(save_point="unit_document_status")
+			frappe.log_error(
+				title="Unit document status update failed",
+				reference_doctype=DOCTYPE,
+				reference_name=doc.name,
+			)
 
 	if updated_count:
 		frappe.logger("pulse_gestor").info("Status updated on %s document(s).", updated_count)
+
+
+def _update_status(doc, today) -> bool:
+	"""Write what changed on one document; return whether anything was written."""
+	new_status = calculate_status(doc.possui_validade, doc.data_fim, today)
+	# The Int column is not null: no expiry is stored as 0, the same as Document.save() does.
+	new_days = cint(calculate_days_to_expiry(doc.possui_validade, doc.data_fim, today))
+
+	values = {}
+	if doc.status != new_status:
+		values["status"] = new_status
+	if doc.dias_para_vencimento != new_days:
+		values["dias_para_vencimento"] = new_days
+
+	if values:
+		frappe.db.set_value(DOCTYPE, doc.name, values, update_modified=False)
+	return bool(values)
 
 
 def send_expiry_notices():
